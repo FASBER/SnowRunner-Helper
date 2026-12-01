@@ -344,48 +344,9 @@ def open_catalog(parent,user_dir,lang='ru',selected_key=None,category='all',on_c
 
 
 def draw_garage_cards(ui,root,user_dir,scrollbar):
-    """Draw the 120-card list in the approved native Canvas garage area.
-    Uses the existing garage offset and hit-test/scroll logic; no profile writes.
-    """
-    from PIL import Image,ImageTk
-    lang=ui.lang if ui.lang in LABELS else 'ru';ru=lang=='ru'
-    gold='#EAB43D';fg='#E6EDF3';muted='#A9BBC9'
-    records=load_catalog(root)
-    category=getattr(ui,'_v321_card_category','all')
-    rows=filter_catalog(records,category=category)
-    def select_cat(c):
-        ui._v321_card_category=c;ui._v316_garage_offset=0;ui.redraw()
-    for i,(c,title) in enumerate([('all','Все' if ru else 'All'),('trucks','Грузовики' if ru else 'Trucks'),('scout','Скауты' if ru else 'Scouts')]):
-        x=222+i*142
-        ui.round(x,292,x+133,325,5,'#5C4618' if c==category else '#183744',gold if c==category else '#365461')
-        ui.txt(x+66,309,title,11,fg,True,anchor='center');ui.hit(x,292,x+133,325,lambda c=c:select_cat(c),('btn','card_filter_'+c))
-    ui.txt(1258,309,f'{len(rows)} / {len(records)}',13,gold,True,anchor='e')
-    offset=max(0,min(getattr(ui,'_v316_garage_offset',0),max(0,len(rows)-7)));ui._v316_garage_offset=offset
-    cache=getattr(ui,'_v321_cards_images',None)
-    if cache is None:cache=ui._v321_cards_images={}
-    def open_detail(key=None):
-        return open_catalog(ui.root,user_dir,lang,selected_key=key,category=category,on_close=ui.redraw)
-    for i,r in enumerate(rows[offset:offset+7]):
-        y=333+i*47;ui.round(221,y,1268,y+44,5,'#102D38' if i%2 else '#153440','#355663')
-        custom=details.icon_path(user_dir,r['key']);path=custom if custom.is_file() else artwork.display_card(root,user_dir,r)
-        has=False
-        if path is not None and getattr(ui,'root',None) is not None:
-            try:
-                stat=path.stat();key=(str(path),stat.st_mtime_ns,stat.st_size,max(1,round(75*ui.sx)),max(1,round(40*ui.sy)))
-                if key not in cache:
-                    with Image.open(path) as f:
-                        im=f.convert('RGBA');im.thumbnail(key[-2:],Image.Resampling.LANCZOS);cache[key]=ImageTk.PhotoImage(im,master=ui.root)
-                    if len(cache)>256:
-                        for old in list(cache)[:64]:cache.pop(old,None)
-                if key in cache:
-                    ui.refs.append(cache[key]);ui.canvas.create_image(*ui.p(258,y+22),image=cache[key],anchor='center');has=True
-            except (OSError,ValueError):pass
-        if not has:ui.txt(258,y+22,'—',17,muted,anchor='center')
-        ui.txt(300,y+22,r['name'],13,fg,True,limit=450);ui.txt(820,y+22,LABELS[lang][r['class']],11,muted,limit=300)
-        ui.hit(221,y,1268,y+44,lambda key=r['key']:open_detail(key),('btn',r['key']))
-    scrollbar(ui,len(rows),offset)
-    ui.txt(230,681,'120 оригинальных карточек в комплекте' if ru else '120 original cards included',10,muted,limit=560)
-    ui.button(914,667,1258,701,'ПОИСК / ДЕТАЛИ' if ru else 'SEARCH / DETAILS',open_detail,small=True)
+    """Mount the original-pixel gallery in the existing garage tab."""
+    from vehicle_gallery_v326 import mount_gallery
+    return mount_gallery(ui,root,user_dir)
 
 
 if __name__=='__main__':

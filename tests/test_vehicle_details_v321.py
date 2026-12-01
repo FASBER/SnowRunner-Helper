@@ -119,18 +119,10 @@ class DetailsTests(unittest.TestCase):
             self.assertNotEqual(out,p);self.assertTrue(out.is_file());self.assertIsNone(card_path(tmp,r))
             with Image.open(out) as im:self.assertEqual(im.getpixel((0,0))[3],0)
             self.assertTrue(p.is_file());out.unlink();self.assertTrue(p.is_file())
-    def test_native_canvas_filters_and_hitboxes(self):
+    def test_native_canvas_mount_preserves_workspace(self):
         with tempfile.TemporaryDirectory() as tmp:
-            hits=[];texts=[];scroll=[]
-            class Fake:
-                lang='ru';sx=sy=1;root=None;refs=[]
-                def round(self,*a):pass
-                def txt(self,*a,**kw):texts.append(a)
-                def hit(self,*a):hits.append(a)
-                def redraw(self):pass
-                def button(self,*a,**kw):hits.append(a)
-            ui=Fake();draw_garage_cards(ui,ROOT,tmp,lambda self,n,o:scroll.append((n,o)))
-            self.assertEqual(scroll[-1],(120,0));self.assertTrue(all(202<=h[0]<h[2]<=1290 and 179<=h[1]<h[3]<=713 for h in hits))
-            hits[2][4]();hits.clear();draw_garage_cards(ui,ROOT,tmp,lambda self,n,o:scroll.append((n,o)))
-            self.assertEqual(scroll[-1],(28,0));self.assertEqual(len([h for h in hits if len(h)>5 and isinstance(h[5],tuple) and h[5][1].startswith('card_') and 'filter' not in h[5][1]]),7)
+            ui=SimpleNamespace(lang='ru')
+            with patch('vehicle_gallery_v326.mount_gallery') as mount:
+                self.assertIs(draw_garage_cards(ui,ROOT,tmp,None),mount.return_value)
+                mount.assert_called_once_with(ui,ROOT,tmp)
 if __name__=='__main__':unittest.main()

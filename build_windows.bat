@@ -33,6 +33,7 @@ if errorlevel 1 (echo ERROR: automated tests failed & exit /b 1)
  --icon "app_icon.ico" --name "SnowRunnerHelper" ^
  --add-data "catalog.json;." --add-data "recipes_builtin.json;." ^
  --add-data "assets;assets" --add-data "version.json;." ^
+ --add-data "changelog_v316.json;." ^
  --hidden-import "PIL.ImageTk" --collect-all fontTools ^
  --hidden-import "fontTools.ttLib" --collect-submodules fontTools app.py
 if errorlevel 1 (echo ERROR: Windows EXE build failed & exit /b 1)
