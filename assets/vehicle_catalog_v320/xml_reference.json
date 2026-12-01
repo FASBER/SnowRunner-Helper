@@ -1,0 +1,1068 @@
+{
+  "schema": 1,
+  "source": "User XML report supplied 2026-11-25; snapshot, not current installation",
+  "records": [
+    {
+      "id": "aac_58dw",
+      "path": "[media]/_dlc/dlc_13/classes/trucks/aac_58dw.xml",
+      "ui_name": "UI_VEHICLE_AAC_58DW_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 60,
+      "price": 6400,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "ank_mk38",
+      "path": "[media]/classes/trucks/ank_mk38.xml",
+      "ui_name": "UI_VEHICLE_ANK_MK38_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 200,
+      "price": 51100,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "ank_mk38_ht",
+      "path": "[media]/_dlc/dlc_6/classes/trucks/ank_mk38_ht.xml",
+      "ui_name": "UI_VEHICLE_ANK_MK38_CIVILIAN_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 200,
+      "price": 51100,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "ankatra_1160",
+      "path": "[media]/_dlc/dlc_14/classes/trucks/ankatra_1160.xml",
+      "ui_name": "UI_VEHICLE_ANKATRA_1160_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 180,
+      "price": 98500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "aramatsu_forester",
+      "path": "[media]/_dlc/dlc_6/classes/trucks/aramatsu_forester.xml",
+      "ui_name": "UI_VEHICLE_ARAMATSU_FORESTER__NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 3500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "avenhorn_a15",
+      "path": "[media]/_dlc/dlc_16_5/classes/trucks/avenhorn_a15.xml",
+      "ui_name": "UI_VEHICLE_AVENHORN_A15_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 400,
+      "price": 140700,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "azov_4220_antarctic",
+      "path": "[media]/classes/trucks/azov_4220_antarctic.xml",
+      "ui_name": "UI_VEHICLE_AZOV_4220_ANTARCTIC_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 111600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "azov_43_191_sprinter",
+      "path": "[media]/_dlc/dlc_7/classes/trucks/azov_43_191_sprinter.xml",
+      "ui_name": "UI_VEHICLE_AZOV_42_191_SPRINTER__NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 350,
+      "price": 58500,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "azov_5319",
+      "path": "[media]/classes/trucks/azov_5319.xml",
+      "ui_name": "UI_VEHICLE_AZOV_5319_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 200,
+      "price": 64600,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "azov_64131",
+      "path": "[media]/classes/trucks/azov_64131.xml",
+      "ui_name": "UI_VEHICLE_AZOV_64131_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 350,
+      "price": 69000,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "azov_670963n",
+      "path": "[media]/_dlc/dlc_12_5/classes/trucks/azov_670963n.xml",
+      "ui_name": "UI_VEHICLE_AZOV_67096_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 350,
+      "price": 137850,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "azov_73210",
+      "path": "[media]/classes/trucks/azov_73210.xml",
+      "ui_name": "UI_VEHICLE_AZOV_73210_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 350,
+      "price": 66000,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "boar_45318",
+      "path": "[media]/_dlc/dlc_3/classes/trucks/boar_45318.xml",
+      "ui_name": "UI_VEHICLE_BOAR_45318_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 300,
+      "price": 155800,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "burlak_6x6",
+      "path": "[media]/_dlc/dlc_11/classes/trucks/burlak_6x6.xml",
+      "ui_name": "UI_VEHICLE_BURLAK_6X6_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 280,
+      "price": 97500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "cat_745c",
+      "path": "[media]/classes/trucks/cat_745c.xml",
+      "ui_name": "UI_VEHICLE_CAT_745C_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 100500,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "cat_770g",
+      "path": "[media]/_dlc/dlc_2_1/classes/trucks/cat_770g.xml",
+      "ui_name": "UI_VEHICLE_CAT_770G_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 530,
+      "price": 143500,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "cat_ct680",
+      "path": "[media]/classes/trucks/cat_ct680.xml",
+      "ui_name": "UI_VEHICLE_CAT_CT680_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 280,
+      "price": 37000,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "cat_ct681",
+      "path": "[media]/_dlc/dlc_4_1/classes/trucks/cat_ct681.xml",
+      "ui_name": "UI_VEHICLE_CAT_CT681_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 260,
+      "price": 59800,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "cat_th357",
+      "path": "[media]/_dlc/dlc_2_1/classes/trucks/cat_th357.xml",
+      "ui_name": "UI_VEHICLE_CAT_TH357_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 110,
+      "price": 85200,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "chevrolet_ck1500",
+      "path": "[media]/classes/trucks/chevrolet_ck1500.xml",
+      "ui_name": "UI_VEHICLE_CHEVROLET_CK1500_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 3000,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "chevrolet_kodiakc70",
+      "path": "[media]/classes/trucks/chevrolet_kodiakc70.xml",
+      "ui_name": "UI_VEHICLE_CHEVROLET_KODIAKC70_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 200,
+      "price": 19500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "chevy_apache",
+      "path": "[media]/_dlc/dlc_1_2/classes/trucks/chevy_apache.xml",
+      "ui_name": "UI_VEHICLE_CHEVY_APACHE_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 95,
+      "price": 29300,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "dan_96320",
+      "path": "[media]/classes/trucks/dan_96320.xml",
+      "ui_name": "UI_VEHICLE_DAN_96320_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 350,
+      "price": 106800,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "derry_longhorn_3194",
+      "path": "[media]/classes/trucks/derry_longhorn_3194.xml",
+      "ui_name": "UI_VEHICLE_DERRY_LONGHORN_3194_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 370,
+      "price": 110700,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "derry_longhorn_4520",
+      "path": "[media]/classes/trucks/derry_longhorn_4520.xml",
+      "ui_name": "UI_VEHICLE_DERRY_LONGHORN_4520_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 400,
+      "price": 125500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "derry_savior",
+      "path": "[media]/_dlc/dlc_19/classes/trucks/derry_savior.xml",
+      "ui_name": "UI_VEHICLE_DERRY_SAVIOR_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 280,
+      "price": 85300,
+      "diff_lock": null
+    },
+    {
+      "id": "derry_special_15c177",
+      "path": "[media]/_dlc/dlc_9/classes/trucks/derry_special_15c177.xml",
+      "ui_name": "UI_VEHICLE_DERRY_SPECIAL_15C177_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 380,
+      "price": 150000,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "don_71",
+      "path": "[media]/classes/trucks/don_71.xml",
+      "ui_name": "UI_VEHICLE_DON_71_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 42,
+      "price": 3600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "earthroamer_lti",
+      "path": "[media]/_dlc/dlc_14/classes/trucks/earthroamer_lti.xml",
+      "ui_name": "UI_VEHICLE_EARTHROMER_LTI_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 260,
+      "price": 50700,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "earthroamer_sx",
+      "path": "[media]/_dlc/dlc_14/classes/trucks/earthroamer_sx.xml",
+      "ui_name": "UI_VEHICLE_EARTHROAMER_SX_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 280,
+      "price": 56300,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "femm_37at",
+      "path": "[media]/_dlc/dlc_12/classes/trucks/femm_37at.xml",
+      "ui_name": "UI_VEHICLE_FEMM_37AT_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 181300,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "freightliner_114sd",
+      "path": "[media]/classes/trucks/freightliner_114sd.xml",
+      "ui_name": "UI_VEHICLE_FREIGHTLINER_114SD_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 300,
+      "price": 76600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "freightliner_fld120",
+      "path": "[media]/_dlc/dlc_15_5/classes/trucks/freightliner_fld120.xml",
+      "ui_name": "UI_VEHICLE_FREIGHTLINER_FLD120_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 310,
+      "price": 61200,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "freightliner_m916a1",
+      "path": "[media]/classes/trucks/freightliner_m916a1.xml",
+      "ui_name": "UI_VEHICLE_FREIGHTLINER_M916A1_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 200,
+      "price": 74200,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "futom_7290ra",
+      "path": "[media]/_dlc/dlc_14/classes/trucks/futom_7290ra.xml",
+      "ui_name": "UI_VEHICLE_FUTOM_7290RA_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 400,
+      "price": 174400,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "gmc_8000",
+      "path": "[media]/_dlc/DLC_trial_6/classes/trucks/gmc_8000.xml",
+      "ui_name": "UI_VEHICLE_GMC_8000_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 285,
+      "price": 90000,
+      "diff_lock": "None"
+    },
+    {
+      "id": "gmc_9500",
+      "path": "[media]/classes/trucks/gmc_9500.xml",
+      "ui_name": "UI_VEHICLE_GMC_9500_NAME",
+      "truck_type": "HIGHWAY",
+      "fuel_l": 240,
+      "price": 10600,
+      "diff_lock": "None"
+    },
+    {
+      "id": "gor_by4",
+      "path": "[media]/_dlc/dlc_7/classes/trucks/gor_by4.xml",
+      "ui_name": "UI_VEHICLE_GOR_BY4_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 50,
+      "price": 3600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "hib_billert_1980",
+      "path": "[media]/_dlc/dlc_16/classes/trucks/hib_billert_1980.xml",
+      "ui_name": "UI_VEHICLE_HIB_BILLERT_1980_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 180,
+      "price": 51800,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "hib_billert_m816",
+      "path": "[media]/_dlc/dlc_18/classes/trucks/hib_billert_m816.xml",
+      "ui_name": "UI_VEHICLE_HIB_BILLERT_M816_NAME",
+      "truck_type": "HIGHWAY",
+      "fuel_l": 280,
+      "price": 10000,
+      "diff_lock": null
+    },
+    {
+      "id": "hummer_h2",
+      "path": "[media]/classes/trucks/hummer_h2.xml",
+      "ui_name": "UI_VEHICLE_HUMMER_H2_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 5100,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "international_fleetstar_f2070a",
+      "path": "[media]/classes/trucks/international_fleetstar_f2070a.xml",
+      "ui_name": "UI_VEHICLE_FLEETSTAR_F2070A_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 240,
+      "price": 13800,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "international_hx_520",
+      "path": "[media]/_dlc/dlc_4_1/classes/trucks/international_hx_520.xml",
+      "ui_name": "UI_VEHICLE_INTERNATIONAL_HX_520_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 280,
+      "price": 151900,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "international_loadstar_1700",
+      "path": "[media]/classes/trucks/international_loadstar_1700.xml",
+      "ui_name": "UI_VEHICLE_INTERNATIONAL_LOADSTAR_1700_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 130,
+      "price": 28200,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "international_paystar_5070",
+      "path": "[media]/classes/trucks/international_paystar_5070.xml",
+      "ui_name": "UI_VEHICLE_INTERNATIONAL_PAYSTAR_5070_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 240,
+      "price": 63400,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "international_scout_800",
+      "path": "[media]/classes/trucks/international_scout_800.xml",
+      "ui_name": "UI_VEHICLE_INTERNATIONAL_SCOUT_800_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 72,
+      "price": 4800,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "international_transtar_4070a",
+      "path": "[media]/classes/trucks/international_transtar_4070a.xml",
+      "ui_name": "UI_VEHICLE_INTERNATIONAL_TRANSTAR_4070A_NAME",
+      "truck_type": "HIGHWAY",
+      "fuel_l": 265,
+      "price": 17900,
+      "diff_lock": "None"
+    },
+    {
+      "id": "jangsu_rx600",
+      "path": "[media]/_dlc/dlc_17/classes/trucks/jangsu_rx600.xml",
+      "ui_name": "UI_VEHICLE_JANGSU_RX600_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 160,
+      "price": 63800,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "jeep_cj7_renegade",
+      "path": "[media]/_dlc/dlc_5/classes/trucks/jeep_cj7_renegade.xml",
+      "ui_name": "UI_VEHICLE_JEEP_CJ7_RENEGADE_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 75,
+      "price": 2500,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "jeep_wrangler",
+      "path": "[media]/_dlc/dlc_5/classes/trucks/jeep_wrangler.xml",
+      "ui_name": "UI_VEHICLE_JEEP_WRANGLER_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 2900,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "kenworth_963",
+      "path": "[media]/_dlc/dlc_10/classes/trucks/kenworth_963.xml",
+      "ui_name": "UI_VEHICLE_KENWORTH_963_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 510,
+      "price": 121200,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "kenworth_c500",
+      "path": "[media]/_dlc/dlc_14_1/classes/trucks/kenworth_c500.xml",
+      "ui_name": "UI_VEHICLE_KENWORTH_C500_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 375,
+      "price": 129400,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "kenworth_t880",
+      "path": "[media]/_dlc/dlc_14_1/classes/trucks/kenworth_t880.xml",
+      "ui_name": "UI_VEHICLE_KENWORTH_T880_NAME",
+      "truck_type": "HIGHWAY",
+      "fuel_l": 350,
+      "price": 112500,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "kenworth_w990",
+      "path": "[media]/_dlc/dlc_10/classes/trucks/kenworth_w990.xml",
+      "ui_name": "UI_VEHICLE_KENWORTH_W990_NAME",
+      "truck_type": "HIGHWAY",
+      "fuel_l": 380,
+      "price": 100800,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "khan_317_sentinel",
+      "path": "[media]/_dlc/dlc_4/classes/trucks/khan_317_sentinel.xml",
+      "ui_name": "UI_VEHICLE_KHAN_317_SENTINEL_H2_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 28200,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "khan_39_marshall",
+      "path": "[media]/classes/trucks/khan_39_marshall.xml",
+      "ui_name": "UI_VEHICLE_KHAN_39_MARSHALL_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 70,
+      "price": 2700,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "khan_lo4f",
+      "path": "[media]/classes/trucks/khan_lo4f.xml",
+      "ui_name": "UI_VEHICLE_KHAN_Lo4F_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 3400,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "kirovets_k700",
+      "path": "[media]/_dlc/dlc_8/classes/trucks/kirovets_k700.xml",
+      "ui_name": "UI_VEHICLE_KIROVETS_K700_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 126100,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "kirovets_k7m",
+      "path": "[media]/_dlc/dlc_8/classes/trucks/kirovets_k7m.xml",
+      "ui_name": "UI_VEHICLE_KIROVETS_K7M_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 172300,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "kolob_74760",
+      "path": "[media]/classes/trucks/kolob_74760.xml",
+      "ui_name": "UI_VEHICLE_KOLOB_74760_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 380,
+      "price": 107700,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "kolob_74941",
+      "path": "[media]/classes/trucks/kolob_74941.xml",
+      "ui_name": "UI_VEHICLE_KOLOB_74941_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 92300,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "krs_58_bandit",
+      "path": "[media]/_dlc/dlc_2_2/classes/trucks/krs_58_bandit.xml",
+      "ui_name": "UI_VEHICLE_KRS_58_BANDIT_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 150,
+      "price": 98500,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "land_rover_defender_110",
+      "path": "[media]/_dlc/dlc_6/classes/trucks/land_rover_defender_110.xml",
+      "ui_name": "UI_VEHICLE_LAND_ROVER_DEFENDER_110_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 2500,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "land_rover_defender_90",
+      "path": "[media]/_dlc/dlc_6/classes/trucks/land_rover_defender_90.xml",
+      "ui_name": "UI_VEHICLE_LAND_ROVER_DEFENDER_90_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 2500,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "mack_defense_m917",
+      "path": "[media]/_dlc/dlc_10/classes/trucks/mack_defense_m917.xml",
+      "ui_name": "UI_VEHICLE_MACK_DEFENSE_M917_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 350,
+      "price": 95500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "mack_pinnacle",
+      "path": "[media]/_dlc/dlc_14_2/classes/trucks/mack_pinnacle.xml",
+      "ui_name": "UI_VEHICLE_MACK_PINNACLE_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 350,
+      "price": 108000,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "mack_terra_pro",
+      "path": "[media]/_dlc/dlc_14_2/classes/trucks/mack_terra_pro.xml",
+      "ui_name": "UI_VEHICLE_MACK_TERRA_PRO_NAME",
+      "truck_type": "HIGHWAY",
+      "fuel_l": 280,
+      "price": 94400,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "mercedes_3850",
+      "path": "[media]/_dlc/dlc_18_1/classes/trucks/mercedes_3850.xml",
+      "ui_name": "UI_VEHICLE_MERCEDES_3850_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 380,
+      "price": 94100,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "mercedes_benz_actros_6x6",
+      "path": "[media]/_dlc/dlc_17_5/classes/trucks/mercedes_benz_actros_6x6.xml",
+      "ui_name": "UI_VEHICLE_MERCEDES_ACTROS_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 180,
+      "price": 121000,
+      "diff_lock": null
+    },
+    {
+      "id": "mercedes_benz_zetros_6x6",
+      "path": "[media]/_dlc/dlc_17_5/classes/trucks/mercedes_benz_zetros_6x6.xml",
+      "ui_name": "UI_VEHICLE_MERCEDES_BENZ_ZETROS_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 360,
+      "price": 122000,
+      "diff_lock": null
+    },
+    {
+      "id": "mercedes_mamute_1519",
+      "path": "[media]/_dlc/dlc_18_1/classes/trucks/mercedes_mamute_1519.xml",
+      "ui_name": "UI_VEHICLE_MERCEDES_MAMUTE_1519_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 260,
+      "price": 113300,
+      "diff_lock": null
+    },
+    {
+      "id": "mercer_6x6r_230",
+      "path": "[media]/_dlc/dlc_18/classes/trucks/mercer_6x6r_230.xml",
+      "ui_name": "UI_VEHICLE_MERCER_6X6_R230_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 320,
+      "price": 63000,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "mercer_k520",
+      "path": "[media]/_dlc/dlc_15/classes/trucks/mercer_k520.xml",
+      "ui_name": "UI_VEHICLE_MERCER_K520_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 240,
+      "price": 86300,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "mtb_8106",
+      "path": "[media]/_dlc/dlc_12/classes/trucks/mtb_8106.xml",
+      "ui_name": "UI_VEHICLE_MTB_8106_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 4100,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "navistar_5000mv",
+      "path": "[media]/classes/trucks/navistar_5000mv.xml",
+      "ui_name": "UI_VEHICLE_NAVISTAR_5000_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 340,
+      "price": 113600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "neo_falcon_2000",
+      "path": "[media]/_dlc/dlc_11/classes/trucks/neo_falcon_2000.xml",
+      "ui_name": "UI_VEHICLE_NEO_FALCON_2000_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 90,
+      "price": 2600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "pacific_p12w",
+      "path": "[media]/classes/trucks/pacific_p12w.xml",
+      "ui_name": "UI_VEHICLE_PACIFIC_P12W_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 350,
+      "price": 104400,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "pacific_p16",
+      "path": "[media]/classes/trucks/pacific_p16.xml",
+      "ui_name": "UI_VEHICLE_PACIFIC_P16_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 300,
+      "price": 116000,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "pacific_p512",
+      "path": "[media]/_dlc/dlc_3/classes/trucks/pacific_p512.xml",
+      "ui_name": "UI_VEHICLE_PACIFIC_P512_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 300,
+      "price": 108300,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "padera_std4",
+      "path": "[media]/_dlc/dlc_16_5/classes/trucks/padera_std4.xml",
+      "ui_name": "UI_VEHICLE_PADERA_STD4_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 250,
+      "price": 113200,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "paystar_5600ts",
+      "path": "[media]/_dlc/dlc_3/classes/trucks/paystar_5600ts.xml",
+      "ui_name": "UI_VEHICLE_INTERNATIONAL_PAYSTAR_5600TS_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 280,
+      "price": 102600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "plad_440",
+      "path": "[media]/_dlc/dlc_16/classes/trucks/plad_440.xml",
+      "ui_name": "UI_VEHICLE_PLAD_440_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 240,
+      "price": 86300,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "plad_450",
+      "path": "[media]/_dlc/dlc_13/classes/trucks/plad_450.xml",
+      "ui_name": "UI_VEHICLE_PLAD_450_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 300,
+      "price": 113600,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "rezvani_hercules_6x6",
+      "path": "[media]/_dlc/dlc_8/classes/trucks/rezvani_hercules_6x6.xml",
+      "ui_name": "UI_VEHICLE_REZVANI_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 25800,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "rezvani_tank",
+      "path": "[media]/_dlc/dlc_13_5/classes/trucks/rezvani_tank.xml",
+      "ui_name": "UI_VEHICLE_REZVANI_TANK_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 80,
+      "price": 4400,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "royal_bm17",
+      "path": "[media]/classes/trucks/royal_bm17.xml",
+      "ui_name": "UI_VEHICLE_ROYAL_BM17_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 280,
+      "price": 104500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "sleiter_mfk816",
+      "path": "[media]/_dlc/dlc_15/classes/trucks/sleiter_mfk816.xml",
+      "ui_name": "UI_VEHICLE_SLEITER_MFK816_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 380,
+      "price": 160400,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "sleiter_st833_chimera",
+      "path": "[media]/_dlc/dlc_16/classes/trucks/sleiter_st833_chimera.xml",
+      "ui_name": "UI_VEHICLE_SLEITER_ST833_CHIMERA_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 360,
+      "price": 156600,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "step_310e",
+      "path": "[media]/classes/trucks/step_310e.xml",
+      "ui_name": "UI_VEHICLE_STEP_310E_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 220,
+      "price": 75500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "step_3364_crocodile",
+      "path": "[media]/_dlc/dlc_6/classes/trucks/step_3364_crocodile.xml",
+      "ui_name": "UI_VEHICLE_STEP_3364_CROCODILE_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 150,
+      "price": 12000,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "step_39331_pike",
+      "path": "[media]/_dlc/dlc_8/classes/trucks/step_39331_pike.xml",
+      "ui_name": "UI_VEHICLE_STEP_39331_PIKE_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 250,
+      "price": 63000,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "tatra_805",
+      "path": "[media]/_dlc/dlc_4/classes/trucks/tatra_805.xml",
+      "ui_name": "UI_VEHICLE_TATRA_805_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 190,
+      "price": 22500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "tatra_force_t815_7",
+      "path": "[media]/_dlc/dlc_5/classes/trucks/tatra_force_t815_7.xml",
+      "ui_name": "UI_VEHICLE_TATRA_FORCE_T815_7_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 380,
+      "price": 182600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "tatra_phoenix",
+      "path": "[media]/_dlc/dlc_5/classes/trucks/tatra_phoenix.xml",
+      "ui_name": "UI_VEHICLE_TATRA_PHOENIX_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 345,
+      "price": 72800,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "tatra_t813",
+      "path": "[media]/_dlc/dlc_4/classes/trucks/tatra_t813.xml",
+      "ui_name": "UI_VEHICLE_TATRA_T813_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 380,
+      "price": 177100,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "tayga_6436",
+      "path": "[media]/classes/trucks/tayga_6436.xml",
+      "ui_name": "UI_VEHICLE_TAYGA_6436_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 330,
+      "price": 57100,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "tayga_6455b",
+      "path": "[media]/_dlc/dlc_6/classes/trucks/tayga_6455b.xml",
+      "ui_name": "UI_VEHICLE_TAYGA_6455b_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 330,
+      "price": 70200,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "tuz_108_warthog",
+      "path": "[media]/_dlc/dlc_1_2/classes/trucks/tuz_108_warthog.xml",
+      "ui_name": "UI_VEHICLE_TUZ_108_WARTHOG_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 200,
+      "price": 19900,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "tuz_166",
+      "path": "[media]/classes/trucks/tuz_166.xml",
+      "ui_name": "UI_VEHICLE_TUZ_166_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 60,
+      "price": 7200,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "tuz_16_actaeon",
+      "path": "[media]/_dlc/dlc_1_1/classes/trucks/tuz_16_actaeon.xml",
+      "ui_name": "UI_VEHICLE_TUZ_16_ACTAEON_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 110,
+      "price": 54400,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "tuz_420_tatarin",
+      "path": "[media]/classes/trucks/tuz_420_tatarin.xml",
+      "ui_name": "UI_VEHICLE_TUZ_420_TATARIN_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 300,
+      "price": 106700,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "voron_ae4380",
+      "path": "[media]/classes/trucks/voron_ae4380.xml",
+      "ui_name": "UI_VEHICLE_VORON_AE4380_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 250,
+      "price": 64900,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "voron_d53233",
+      "path": "[media]/classes/trucks/voron_d53233.xml",
+      "ui_name": "UI_VEHICLE_VORON_D53233_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 270,
+      "price": 62600,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "voron_g5352",
+      "path": "[media]/_dlc/dlc_17/classes/trucks/voron_g5352.xml",
+      "ui_name": "UI_VEHICLE_VORON_G5352_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 380,
+      "price": 121000,
+      "diff_lock": null
+    },
+    {
+      "id": "voron_grad",
+      "path": "[media]/classes/trucks/voron_grad.xml",
+      "ui_name": "UI_VEHICLE_VORON_GRAD_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 330,
+      "price": 65700,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "western_star_49x",
+      "path": "[media]/_dlc/dlc_2_1/classes/trucks/western_star_49x.xml",
+      "ui_name": "UI_VEHICLE_WESTERN_STAR_49X_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 290,
+      "price": 121500,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "western_star_57x",
+      "path": "[media]/_dlc/dlc_7/classes/trucks/western_star_57x.xml",
+      "ui_name": "UI_VEHICLE_WESTERN_STAR_57X_NAME",
+      "truck_type": "HIGHWAY",
+      "fuel_l": 290,
+      "price": 115700,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "western_star_6900xd",
+      "path": "[media]/_dlc/dlc_15_5/classes/trucks/western_star_6900xd.xml",
+      "ui_name": "UI_VEHICLE_WS_6900XD_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 320,
+      "price": 137900,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "western_star_nf1424",
+      "path": "[media]/_dlc/dlc_8/classes/trucks/western_star_nf1424.xml",
+      "ui_name": "UI_VEHICLE_WESTERN_STAR_NF1424_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 290,
+      "price": 113500,
+      "diff_lock": "Uninstalled"
+    },
+    {
+      "id": "western_star_nf1430",
+      "path": "[media]/_dlc/dlc_8/classes/trucks/western_star_nf1430.xml",
+      "ui_name": "UI_VEHICLE_WESTERN_STAR_NF1430_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 290,
+      "price": 120600,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "wortek_250t",
+      "path": "[media]/_dlc/dlc_19/classes/trucks/wortek_250t.xml",
+      "ui_name": "UI_VEHICLE_WORTEK_250T_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 600,
+      "price": 94100,
+      "diff_lock": null
+    },
+    {
+      "id": "ws_4964_white",
+      "path": "[media]/classes/trucks/ws_4964_white.xml",
+      "ui_name": "UI_VEHICLE_WS_4964_WHITE_NAME",
+      "truck_type": "HEAVY_DUTY",
+      "fuel_l": 300,
+      "price": 32200,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "ws_6900xd_twin",
+      "path": "[media]/classes/trucks/ws_6900xd_twin.xml",
+      "ui_name": "UI_VEHICLE_WS_6900XD_TWIN_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 360,
+      "price": 90300,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "yar_87",
+      "path": "[media]/classes/trucks/yar_87.xml",
+      "ui_name": "UI_VEHICLE_YAR_87_NAME",
+      "truck_type": "SCOUT",
+      "fuel_l": 110,
+      "price": 15100,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "zikz_5368",
+      "path": "[media]/classes/trucks/zikz_5368.xml",
+      "ui_name": "UI_VEHICLE_ZIKZ_5368_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 190,
+      "price": 17800,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "zikz_566a",
+      "path": "[media]/_dlc/dlc_9/classes/trucks/zikz_566a.xml",
+      "ui_name": "UI_VEHICLE_ZiKZ_566A_NAME",
+      "truck_type": "OFFROAD",
+      "fuel_l": 150,
+      "price": 80900,
+      "diff_lock": "Installed"
+    },
+    {
+      "id": "zikz_605r",
+      "path": "[media]/_dlc/dlc_4/classes/trucks/zikz_605r.xml",
+      "ui_name": "UI_VEHICLE_ZIKZ_605R_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 380,
+      "price": 165300,
+      "diff_lock": "Always"
+    },
+    {
+      "id": "zikz_612h_mastodont",
+      "path": "[media]/_dlc/dlc_9/classes/trucks/zikz_612h_mastodont.xml",
+      "ui_name": "UI_VEHICLE_ZIKZ_612H_MASTODONT_NAME",
+      "truck_type": "HEAVY",
+      "fuel_l": 500,
+      "price": 191300,
+      "diff_lock": "Always"
+    }
+  ]
+}

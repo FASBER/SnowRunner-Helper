@@ -8,6 +8,7 @@ import hashlib, json, os, re, tempfile, unicodedata, zipfile
 from pathlib import Path
 from collections import Counter
 import vehicle_details_v321 as details
+import vehicle_artwork_v325 as artwork
 
 ROOT = Path(__file__).resolve().parent
 CLASSES = ('heavy', 'offroad', 'heavy_duty', 'highway', 'scout')
@@ -124,7 +125,7 @@ class CatalogWindow:
         import tkinter as tk
         from tkinter import ttk
         self.tk=tk;self.ttk=ttk;self.lang=lang if lang in LABELS else 'ru';self.ru=self.lang=='ru'
-        self.user_dir=Path(user_dir);self.game_details=details.load_details(self.user_dir);self.links=details.load_links(self.user_dir);self.records=load_catalog(root);self.rows={r['key']:r for r in self.records};self.photo=None
+        self.asset_root=Path(root);self.user_dir=Path(user_dir);self.game_details=details.load_details(self.user_dir);self.links=details.load_links(self.user_dir);self.records=load_catalog(root);self.rows={r['key']:r for r in self.records};self.photo=None
         self.window=tk.Toplevel(parent);w=self.window
         w.title('SnowRunner Helper • '+self.tr('Каталог техники','Vehicle catalog'))
         w.geometry('1120x800');w.minsize(940,690);w.configure(bg='#101c29')
@@ -160,6 +161,8 @@ class CatalogWindow:
         def btn(text,cmd):
             return tk.Button(foot,text=text,command=cmd,bg='#eab43d',fg='#13202c',activebackground='#ffd278',relief='flat',font=('Segoe UI',10,'bold'),padx=12,pady=7)
         btn(self.tr('Импорт карточек ZIP','Import card ZIP'),self.choose_cards).pack(side='left');btn(self.tr('Обновить из initial.pak','Refresh from initial.pak'),self.choose_pak).pack(side='left',padx=8)
+        from logistics_tools_v325 import open_tools
+        btn(self.tr('Логистика','Logistics'),lambda:open_tools(self)).pack(side='left',padx=4)
         self.status=tk.Label(foot,bg=bg,fg=muted,text=self.tr('120 карточек из исходных скриншотов','120 source screenshot cards'));self.status.pack(side='right')
         self.search.trace_add('write',lambda *_:self.refresh());self.cat.trace_add('write',lambda *_:self.refresh());self.sort.trace_add('write',lambda *_:self.refresh());self.tree.bind('<<TreeviewSelect>>',self.selected)
         self.refresh()
@@ -184,7 +187,7 @@ class CatalogWindow:
         r=self.rows[select[0]];self.name.configure(text=r['name']);self.class_label.configure(text=LABELS[self.lang][r['class']]);self.photo=None
         self.update_metadata(r)
         custom=details.icon_path(self.user_dir,r['key'])
-        for path in (custom,card_path(self.user_dir,r)):
+        for path in (custom,artwork.display_card(self.asset_root,self.user_dir,r)):
             if path is None or not path.is_file():continue
             try:
                 with Image.open(path) as im:
@@ -202,11 +205,11 @@ class CatalogWindow:
     def current_card(self):
         sel=self.tree.selection();return self.rows.get(sel[0]) if sel else None
     def update_metadata(self,r):
-        row=details.linked_record(self.game_details,self.links,r['key']);unknown=self.tr('нет данных','unknown')
+        row,source=artwork.lookup_details(self.asset_root,r,self.game_details,self.links);unknown=self.tr('нет данных','unknown')
         if row:
             price=('$'+format(row['price'],',').replace(',',' ')) if row['price'] is not None else unknown
             fuel=str(row['fuel_l'])+self.tr(' л',' L') if row['fuel_l'] is not None else unknown
-            age=self.tr('Кэш устарел — обнови PAK','Stale cache — refresh PAK') if details.stale(self.game_details) else self.tr('Источник: локальный XML','Source: local XML')
+            age={'stale':self.tr('Кэш устарел — обнови PAK','Stale cache — refresh PAK'),'reference':self.tr('Снимок XML 25.11.2026 (не текущая игра)','XML snapshot 25 Nov 2026 (not live)'),'local':self.tr('Источник: локальный XML','Source: local XML')}[source]
             lines=[self.tr('ID: ','ID: ')+row['id'],self.tr('Цена: ','Price: ')+price+'  |  '+self.tr('Бак: ','Tank: ')+fuel,self.tr('Класс XML: ','XML class: ')+row['truck_type'],self.tr('Дифференциал (XML): ','Diff lock (XML): ')+(row.get('diff_lock') or unknown),self.tr('Полная масса: нет данных','Total mass: unknown'),age]
         else:
             lines=[self.tr('Игровой ID не подтверждён','Game ID not confirmed'),self.tr('Цена / бак / масса: нет данных','Price / tank / mass: unknown'),self.tr('Обнови PAK и нажми «Связать ID».','Refresh PAK, then Link ID.')]
@@ -364,9 +367,9 @@ def draw_garage_cards(ui,root,user_dir,scrollbar):
         return open_catalog(ui.root,user_dir,lang,selected_key=key,category=category,on_close=ui.redraw)
     for i,r in enumerate(rows[offset:offset+7]):
         y=333+i*47;ui.round(221,y,1268,y+44,5,'#102D38' if i%2 else '#153440','#355663')
-        custom=details.icon_path(user_dir,r['key']);path=custom if custom.is_file() else card_path(user_dir,r)
+        custom=details.icon_path(user_dir,r['key']);path=custom if custom.is_file() else artwork.display_card(root,user_dir,r)
         has=False
-        if path is not None:
+        if path is not None and getattr(ui,'root',None) is not None:
             try:
                 stat=path.stat();key=(str(path),stat.st_mtime_ns,stat.st_size,max(1,round(75*ui.sx)),max(1,round(40*ui.sy)))
                 if key not in cache:
@@ -381,7 +384,7 @@ def draw_garage_cards(ui,root,user_dir,scrollbar):
         ui.txt(300,y+22,r['name'],13,fg,True,limit=450);ui.txt(820,y+22,LABELS[lang][r['class']],11,muted,limit=300)
         ui.hit(221,y,1268,y+44,lambda key=r['key']:open_detail(key),('btn',r['key']))
     scrollbar(ui,len(rows),offset)
-    ui.txt(230,681,'Карточки: локальный импорт ZIP' if ru else 'Cards: local ZIP import',10,muted,limit=560)
+    ui.txt(230,681,'120 оригинальных карточек в комплекте' if ru else '120 original cards included',10,muted,limit=560)
     ui.button(914,667,1258,701,'ПОИСК / ДЕТАЛИ' if ru else 'SEARCH / DETAILS',open_detail,small=True)
 
 
