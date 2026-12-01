@@ -167,7 +167,8 @@ class GameScreen:
         # On Windows use our actual header controls: avoid the OS title bar
         # appearing above a second drawn titlebar.
         if os.name=='nt':
-            self.root.overrideredirect(True)
+            from windows_taskbar import configure_main_window
+            configure_main_window(self.root)
         if not getattr(self.app, '_window_initialized', False):
             geometry=str(self.app.config.get('window_geometry','1319x747'))
             import re
@@ -287,15 +288,8 @@ class GameScreen:
         self._scrollbar_area=None
 
     def minimize_window(self):
-        if os.name=='nt':
-            self.root.overrideredirect(False)
-            self.root.iconify()
-            def restore(event=None):
-                if self.root.state()!='iconic':
-                    self.root.overrideredirect(True)
-                    self.root.unbind('<Map>')
-            self.root.bind('<Map>',restore)
-        else:self.root.iconify()
+        from windows_taskbar import minimize_main_window
+        minimize_main_window(self.root)
 
     def _build_expedition_background(self):
         """Purely decorative drawn skin; the real UI and hit boxes stay live."""

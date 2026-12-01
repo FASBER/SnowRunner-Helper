@@ -1,0 +1,1086 @@
+{
+  "schema": 1,
+  "source": "All_by_model.zip / original SnowRunner vehicle cards provided by user",
+  "records": [
+    {
+      "key": "card_001",
+      "name": "Кировец К-700",
+      "class": "heavy",
+      "image_sha256": "c064727f1320e06bbce1a3d3f4c1fb0195ccca8e268b93cb4ffbd850af917ca8",
+      "image_name": "Кировец К-700.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_002",
+      "name": "Кировец К-7М",
+      "class": "heavy",
+      "image_sha256": "f79ee9ee53358d5c85e5fe26b3e2b29f2d79fda1912f7bfba2671ec97971e5df",
+      "image_name": "Кировец К-7М.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_003",
+      "name": "AAC-58DW",
+      "class": "scout",
+      "image_sha256": "de8c35e5e1878f82f9c2ae0b8601476d54e2463dca0efb507e470d5dca528753",
+      "image_name": "AAC-58DW.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_004",
+      "name": "ANK MK38",
+      "class": "offroad",
+      "image_sha256": "3fd7bf843a705c20b885bb7cb99407ee7d8cbd6610cd011b78e17eac0fdd8eb9",
+      "image_name": "ANK MK38.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_005",
+      "name": "ANK MK38 CIVILIAN",
+      "class": "offroad",
+      "image_sha256": "76b274e8b901f3d4956cc543fce4689e8b2828f2ec990f3adf0c1b3b90d70686",
+      "image_name": "ANK MK38 CIVILIAN.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_006",
+      "name": "Ankatra 1160",
+      "class": "offroad",
+      "image_sha256": "821b8e2e8c2a84f2169fb7b9f5f223f7d1d84053ca5afd8dbeccc388fed722bd",
+      "image_name": "Ankatra 1160.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_007",
+      "name": "Aramatsu Forester",
+      "class": "heavy",
+      "image_sha256": "20c8276403fd4df29434f8244b7442208ef8a0a0c75215a6c00e203949f1f35e",
+      "image_name": "Aramatsu Forester.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_008",
+      "name": "AVENHORN A15",
+      "class": "heavy",
+      "image_sha256": "444804e1deb34940f9ab8772aea47c469f1602bad0df7eea9c07d7b8d1e19815",
+      "image_name": "AVENHORN A15.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_009",
+      "name": "Azov 42-20 Antarctic",
+      "class": "heavy",
+      "image_sha256": "f110d5a3190fd762d2092ea677a9e7b1cbc3d314ab3a9a6326e4cdb58f87bd6c",
+      "image_name": "Azov 42-20 Antarctic.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_010",
+      "name": "Azov 43-191 Sprinter",
+      "class": "offroad",
+      "image_sha256": "4d88c1ff02837e83dba3c80e5225a465fdffc8dbf2a7a19bcd06837f554e7448",
+      "image_name": "Azov 43-191 Sprinter.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_011",
+      "name": "Azov 5319",
+      "class": "offroad",
+      "image_sha256": "dc34fa0f41aeb4e180611b45451b8b1e2f578c418875f0c4022535dd7f86e44b",
+      "image_name": "Azov 5319.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_012",
+      "name": "Azov 64131",
+      "class": "offroad",
+      "image_sha256": "ac59fd76f85f66c6637c5d966341ca19a87eba7551ac1f39a8aaef82a6ec2af0",
+      "image_name": "Azov 64131.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_013",
+      "name": "Azov 67096 Atom",
+      "class": "heavy",
+      "image_sha256": "c485c0004795c4b441ae44f295961d7f19abc5ea846d10212e9e21e38305af95",
+      "image_name": "Azov 67096 Atom.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_014",
+      "name": "Azov 73210",
+      "class": "heavy",
+      "image_sha256": "99b171135a94cee423097f19f4c72e8eca6174daaca522331d0eac3065f491cd",
+      "image_name": "Azov 73210.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_015",
+      "name": "BOAR 45318",
+      "class": "heavy",
+      "image_sha256": "86b2850d719680190e2178881461f167ff085fbad772e791065cf4ec84ad6d57",
+      "image_name": "BOAR 45318.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_016",
+      "name": "Burlak 6x6",
+      "class": "scout",
+      "image_sha256": "182f4167cc40edc357aed7dcf68552b3cec1a9b12a86004096084866aaa81fe8",
+      "image_name": "Burlak 6x6.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_017",
+      "name": "Caterpillar 745C",
+      "class": "heavy",
+      "image_sha256": "c8a5438861fbc6cfb1535aabcfe8ecb25baf14f69fc992e5bbeccb268414a016",
+      "image_name": "Caterpillar 745C.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_018",
+      "name": "Caterpillar 770G",
+      "class": "heavy",
+      "image_sha256": "4ec882cf813ba1bfb5844cb06f71db093ba77c27165e817dd6da36d0c3c909cd",
+      "image_name": "Caterpillar 770G.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_019",
+      "name": "Caterpillar CT680",
+      "class": "heavy_duty",
+      "image_sha256": "ef8806aad1751b546d483a0a753401fb7a5cc0adcccf70408f9fe949f42013f2",
+      "image_name": "Caterpillar CT680.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_020",
+      "name": "Caterpillar CT681",
+      "class": "heavy_duty",
+      "image_sha256": "76b8e24d34abd1050167193cf552b28d46064eabffafcd6df9c201761f203abf",
+      "image_name": "Caterpillar CT681.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_021",
+      "name": "Caterpillar TH357",
+      "class": "scout",
+      "image_sha256": "9c43ecef61e7657a64e0d441bb51509db47fbefae24b72a88f60c7ba6ba2f685",
+      "image_name": "Caterpillar TH357.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_022",
+      "name": "Chevrolet Apache",
+      "class": "scout",
+      "image_sha256": "cded31db782714407cc7fa735a5791cb3b370c7e51819bed8de1f72eb04ff6ce",
+      "image_name": "Chevrolet Apache.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_023",
+      "name": "Chevrolet CK1500",
+      "class": "scout",
+      "image_sha256": "1b2fe4488a3fc5e3218ec40abc4e86c468bb1f5454a6ae2f3dd140a6c67b2607",
+      "image_name": "Chevrolet CK1500.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_024",
+      "name": "Chevrolet Kodiak C70",
+      "class": "heavy_duty",
+      "image_sha256": "5091cc409913634cf1fb9aae2ce1e6240f20d581dd8a12df3421bdb72057139c",
+      "image_name": "Chevrolet Kodiak C70.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_025",
+      "name": "DAN 96320",
+      "class": "heavy",
+      "image_sha256": "cda8a9895ac4d0a1c73ae83a03a148707930a824bec5a3e0f55e2dbd729aa5b4",
+      "image_name": "DAN 96320.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_026",
+      "name": "DERRY SAVIOR",
+      "class": "heavy",
+      "image_sha256": "f2e8632ae3b32de46ccdeb25d0a2a997f4d271e719f989aa1bac79ca9a04426d",
+      "image_name": "DERRY SAVIOR.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_027",
+      "name": "Derry Longhorn 3194",
+      "class": "heavy",
+      "image_sha256": "8f07e5e55d36d2657ab5c74ed5d20132a576ecbfdccd9ca3e77c7b57bee1f65a",
+      "image_name": "Derry Longhorn 3194.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_028",
+      "name": "Derry Longhorn 4520",
+      "class": "heavy",
+      "image_sha256": "4ae7297c4ec864ee3aa7d8ffd49f76249926e8e0caa002d500abbb032fdadf1a",
+      "image_name": "Derry Longhorn 4520.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_029",
+      "name": "Derry Special 15C-177",
+      "class": "heavy",
+      "image_sha256": "5340f6f62d06243b4c83eb0f3e5dec35ce8ab5c6b903e086432774ebca2ce891",
+      "image_name": "Derry Special 15C-177.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_030",
+      "name": "DON 71",
+      "class": "scout",
+      "image_sha256": "b35a209b88708e0a34f89491388001cb4cdf4b911ba58e90600d10bf82dc73fc",
+      "image_name": "DON 71.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_031",
+      "name": "EarthRoamer LTi",
+      "class": "scout",
+      "image_sha256": "c02d741828c50a53063912eecc6cca1572c5a31fe9ee70a872cc5998ce050d82",
+      "image_name": "EarthRoamer LTi.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_032",
+      "name": "EarthRoamer SX",
+      "class": "scout",
+      "image_sha256": "e2d6673c109d12497e5b55fef82b9767fef1724623e93ed35ecfbabe9df0dc44",
+      "image_name": "EarthRoamer SX.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_033",
+      "name": "FEMM 37-AT",
+      "class": "heavy",
+      "image_sha256": "73c5d87debec34c5eb10000709ab5cd9c328bb79c301ee8c4c7528a992b23c58",
+      "image_name": "FEMM 37-AT.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_034",
+      "name": "Fleetstar F2070A",
+      "class": "heavy_duty",
+      "image_sha256": "18ceb700ce5ff4a2708cd21b3160d15b666325a3aa39e02fe93f741803cdec2a",
+      "image_name": "Fleetstar F2070A.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_035",
+      "name": "Ford CLT9000",
+      "class": "highway",
+      "image_sha256": "b30591b83da1dc8afd9e33a6c8e060ae184a706f4210896dcb299b057e6d941b",
+      "image_name": "Ford CLT9000.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_036",
+      "name": "Ford F 750",
+      "class": "scout",
+      "image_sha256": "c5aca316c30d1e4b6cd40f0c643080e4c51b34caf21478d7213d1ada7a32f153",
+      "image_name": "Ford F 750.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_037",
+      "name": "Freightliner 114SD",
+      "class": "offroad",
+      "image_sha256": "c64ecc6e9446e28421028ab4b8b5b95cbe21cd61d0b5b5b7cb087ea8ce3a0fab",
+      "image_name": "Freightliner 114SD.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_038",
+      "name": "Freightliner FLD 120",
+      "class": "heavy_duty",
+      "image_sha256": "0245be58c9ee85f993d43c0be68ba719d00274063f1055041683bf0d5a2216b6",
+      "image_name": "Freightliner FLD 120.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_039",
+      "name": "Freightliner M916A1",
+      "class": "offroad",
+      "image_sha256": "bc5dbe8a396ff379f2e896f4b0f399de49820eaa80fa6326e7cec3591696e30a",
+      "image_name": "Freightliner M916A1.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_040",
+      "name": "Futom 7290RA",
+      "class": "heavy",
+      "image_sha256": "affe9318f05058bc18afde927f02ec80040173f20cbab100f4b673a144103b96",
+      "image_name": "Futom 7290RA.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_041",
+      "name": "GMC Brigadier 8000",
+      "class": "heavy_duty",
+      "image_sha256": "a9f0d8367a6e3d5fa69179d1627e92de6b17abd7fd6a35b2113d85ba7f8bfe2a",
+      "image_name": "GMC Brigadier 8000.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_042",
+      "name": "GMC MH9500",
+      "class": "highway",
+      "image_sha256": "1214495cb07222668668dc6d34a5a58f4680b919c5866edfc94991399cc9d31b",
+      "image_name": "GMC MH9500.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_043",
+      "name": "Gor BY-4",
+      "class": "scout",
+      "image_sha256": "0db787199b17c1096c17ce07f888006158a6eaf52231d81e876612042db29afa",
+      "image_name": "Gor BY-4.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_044",
+      "name": "HIB Billert 1980",
+      "class": "offroad",
+      "image_sha256": "6d6f8673934b9afea40889d9759cc4094ca5aca86e8345a6d144c8387c02d8a4",
+      "image_name": "HIB Billert 1980.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_045",
+      "name": "HIB Billert M816",
+      "class": "highway",
+      "image_sha256": "de384f31c22a9653f1d609649f250f09da51ab2ee30328f1b77acee643a8ba13",
+      "image_name": "HIB Billert M816.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_046",
+      "name": "Hummer H2",
+      "class": "scout",
+      "image_sha256": "8109aadd4d5aa3727f8dcf9b81d331a0fdbb35023d16cbeadb7b698d9e5c18cd",
+      "image_name": "Hummer H2.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_047",
+      "name": "International HX 520",
+      "class": "heavy_duty",
+      "image_sha256": "deea1401e03384bc8a30e49505770c7a90f7e1776df70c41936e697467aea92b",
+      "image_name": "International HX 520.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_048",
+      "name": "International Loadstar 1700",
+      "class": "scout",
+      "image_sha256": "0cbe95de21035de3473faa1561d17b6058d679601fb084d03322f1c2fe2a1833",
+      "image_name": "International Loadstar 1700.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_049",
+      "name": "International Paystar 5070",
+      "class": "offroad",
+      "image_sha256": "16921fcb206860294d0e6cea841ea02f33ea7d6af25d013f2c5a9fc0bff3cecc",
+      "image_name": "International Paystar 5070.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_050",
+      "name": "International Paystar 5600TS",
+      "class": "heavy",
+      "image_sha256": "8996876bf411c65cb9b5467c324b4d08363ef7e649473878bcf363f0662120d7",
+      "image_name": "International Paystar 5600TS.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_051",
+      "name": "International Transtar 4070A",
+      "class": "highway",
+      "image_sha256": "5a3f6fa28e528660938fe77d50ecffa09aeaa8f69e21013906f047677020f516",
+      "image_name": "International Transtar 4070A.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_052",
+      "name": "Jangsu RX600",
+      "class": "offroad",
+      "image_sha256": "62c4f603cd4d20236973f0f56e9fc608798a8e989bb83618cd53f1f9b7140379",
+      "image_name": "Jangsu RX600.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_053",
+      "name": "Jeep CJ7 Renegade",
+      "class": "scout",
+      "image_sha256": "265f6013f404660771de8e96b6991a8b2e5d5248ce251fdaa0ae131d72740863",
+      "image_name": "Jeep CJ7 Renegade.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_054",
+      "name": "Jeep Wrangler",
+      "class": "scout",
+      "image_sha256": "d67a2916b613f69cb182e0d159b97b62c79993735374b68b95a6028abe515257",
+      "image_name": "Jeep Wrangler.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_055",
+      "name": "Kenworth 963",
+      "class": "heavy",
+      "image_sha256": "c0c48929dcbd5403a5f446cd02d75c577813be7c6ddf8e6fd850db3910c1f760",
+      "image_name": "Kenworth 963.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_056",
+      "name": "Kenworth C500",
+      "class": "heavy_duty",
+      "image_sha256": "cd5b4109f0dbbaeee9eac92fe9b090de2504f3f766a1f08e61312a1a03a7730d",
+      "image_name": "Kenworth C500.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_057",
+      "name": "Kenworth T880",
+      "class": "highway",
+      "image_sha256": "68903138c17c57e2f8d4a5193c6d6178bf550b5a0866632ebda57376ab637bd5",
+      "image_name": "Kenworth T880.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_058",
+      "name": "Kenworth W990",
+      "class": "highway",
+      "image_sha256": "dba1f3d45ac079e36d1c6f9fbb20b562f2ca7caf149eef88b896be2b71fb7070",
+      "image_name": "Kenworth W990.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_059",
+      "name": "KHAN 317 Sentinel",
+      "class": "scout",
+      "image_sha256": "997bc09f77255143623664d67f4620516ff35760942c6f82b97800d3f0a16e14",
+      "image_name": "KHAN 317 Sentinel.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_060",
+      "name": "KHAN 39 Marshall",
+      "class": "scout",
+      "image_sha256": "92ecdf44d3f0a2cb68bd474b2897f53adb7a162c318081d84aaddd3871266c55",
+      "image_name": "KHAN 39 Marshall.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_061",
+      "name": "KHAN Lo4F",
+      "class": "scout",
+      "image_sha256": "c3e0b1457d9fec8adc63227708bf4c84edc5183185145041a1709cca2a19cb3a",
+      "image_name": "KHAN Lo4F.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_062",
+      "name": "KOLOB 74760",
+      "class": "heavy",
+      "image_sha256": "e18aab055d88a46cd48cf1b8fc94525097b47fa136881a7dfd97ebea0e15d255",
+      "image_name": "KOLOB 74760.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_063",
+      "name": "KOLOB 74941",
+      "class": "heavy",
+      "image_sha256": "28147d5a0300d2dbd5e8e7f3217ca6ae08bdc3dfa3eecc139a990f09a58a8624",
+      "image_name": "KOLOB 74941.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_064",
+      "name": "KRS 58 Бандит",
+      "class": "offroad",
+      "image_sha256": "6e96dca845ee138fde0033080b097f595b545cb495bd02fe3c367c2dd3baa2e9",
+      "image_name": "KRS 58 Бандит.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_065",
+      "name": "Land Rover Defender 110",
+      "class": "scout",
+      "image_sha256": "6fd56ccf0b6b4bbd2246e64002078da49e67e7dec42fe3054904bff206c80b7a",
+      "image_name": "Land Rover Defender 110.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_066",
+      "name": "Land Rover Defender 90",
+      "class": "scout",
+      "image_sha256": "10535aefe917322ef6b1d6528469444d6a05a8829544265ea546f2e45ec44772",
+      "image_name": "Land Rover Defender 90.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_067",
+      "name": "Mack Defense M917",
+      "class": "offroad",
+      "image_sha256": "014b1f120c359b7e72687111845b2c6546efa2056d8b0ed598130cc4ef923f6c",
+      "image_name": "Mack Defense M917.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_068",
+      "name": "Mack Pinnacle",
+      "class": "heavy_duty",
+      "image_sha256": "ca1ba679a226fdfc1c96393f9d8c39e859ef019c4dd6abdd52b3967477ae3312",
+      "image_name": "Mack Pinnacle.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_069",
+      "name": "Mack TerraPro",
+      "class": "highway",
+      "image_sha256": "8d602cfd74896cd1bb13227c674f3cec32fb6e72957faedff56abe8acdf72fbf",
+      "image_name": "Mack TerraPro.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_070",
+      "name": "Mercedes 3850",
+      "class": "heavy_duty",
+      "image_sha256": "0bc801306059c15f35e4c25d6acee3ae9ada90e0e2d00bb2f1513736353f8af8",
+      "image_name": "Mercedes 3850.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_071",
+      "name": "Mercedes Mamute",
+      "class": "offroad",
+      "image_sha256": "3144422219b252f32eb0a8a4f5b5e4d6e607f96757e98958c090ad127bbf5cc4",
+      "image_name": "Mercedes Mamute.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_072",
+      "name": "Mercedes-Benz Actros 3332",
+      "class": "offroad",
+      "image_sha256": "ae68cca9adeeea2f704ec2ffcf8dca7c86344e0dda5a13a928d3ec5233f7aa7c",
+      "image_name": "Mercedes-Benz Actros 3332.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_073",
+      "name": "Mercedes-Benz Zetros",
+      "class": "offroad",
+      "image_sha256": "31f579d09266030e5e629ceb074ec365a74fd29c15edb4b79bf319c0e564097b",
+      "image_name": "Mercedes-Benz Zetros.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_074",
+      "name": "Mercer K520",
+      "class": "offroad",
+      "image_sha256": "a818e00d4206b981b6f30e76c77512d3096eab2b8383cfb66dfa66f9d35cfb61",
+      "image_name": "Mercer K520.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_075",
+      "name": "Mercer R230",
+      "class": "offroad",
+      "image_sha256": "80fc76c2dc2527e996c578a58343c7aa49187412d829fb9afdfcad9d15360782",
+      "image_name": "Mercer R230.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_076",
+      "name": "MTB 8106 (Rock Grinder)",
+      "class": "scout",
+      "image_sha256": "07bde07ace0f2a7a8887644b26901ac62783a1bca32e1159c98a41913eeb1040",
+      "image_name": "MTB 8106 (Rock Grinder).png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_077",
+      "name": "Navistar 5000-MV",
+      "class": "heavy",
+      "image_sha256": "901d63e799d758e6bbac29f88ef3819ae835b19f333ad155484243be618e0044",
+      "image_name": "Navistar 5000-MV.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_078",
+      "name": "Neo Falcon 2000",
+      "class": "scout",
+      "image_sha256": "9fd9681b2ccd83ea4a1fefde0cdfdb71dead1fe760c685f5b1180c74375a8dca",
+      "image_name": "Neo Falcon 2000.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_079",
+      "name": "Pacific P12",
+      "class": "heavy",
+      "image_sha256": "e340c2d5baa210a08983d25e84c06b24505b3ceb2ab503cad34828b316f7c95a",
+      "image_name": "Pacific P12.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_080",
+      "name": "Pacific P16",
+      "class": "heavy",
+      "image_sha256": "6ea9e6c258baa9940bf1e6ff1962024b331ca8fd784634c5608157260d59fd59",
+      "image_name": "Pacific P16.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_081",
+      "name": "Pacific P512 PF",
+      "class": "heavy",
+      "image_sha256": "1d5e43c8debc1cf604639bb68cd15cfba0efd815bf158ccc255e0693a9b61e40",
+      "image_name": "Pacific P512 PF.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_082",
+      "name": "Padera STD-4",
+      "class": "heavy_duty",
+      "image_sha256": "8476e3e8bf0abe5f5f278017e7ef6acc029ccb767b34446962499ae7acfe3da6",
+      "image_name": "Padera STD-4.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_083",
+      "name": "PLAD 440 BUDDY",
+      "class": "offroad",
+      "image_sha256": "9d7b5a37bc9726a94a9756fa724d5bcf8053537b50e60b5f9fc3d6e42da5b71b",
+      "image_name": "PLAD 440 BUDDY.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_084",
+      "name": "PLAD 450",
+      "class": "heavy",
+      "image_sha256": "eaa9f2339d2910c7add8a58ea1144fe249fac1c40844729743327223ee9d4194",
+      "image_name": "PLAD 450.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_085",
+      "name": "Rezvani Hercules 6x6",
+      "class": "scout",
+      "image_sha256": "ce35905d29632e83cf1f910dc411ba46b8a1264f5c444b6a45d72d787d588ee7",
+      "image_name": "Rezvani Hercules 6x6.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_086",
+      "name": "Rezvani Tank",
+      "class": "scout",
+      "image_sha256": "fdbc857a9e67fb08cb5710f038a45a949197e8d0e07d3c7775a210c92cc9fb8f",
+      "image_name": "Rezvani Tank.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_087",
+      "name": "Royal BM17",
+      "class": "offroad",
+      "image_sha256": "a453f6acf09398b5cbf2484853f91f8a9443af58b87a2c9beb6f4f5f51a5c783",
+      "image_name": "Royal BM17.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_088",
+      "name": "Scout 800",
+      "class": "scout",
+      "image_sha256": "d04aa35515f54bc4b94c3ad5417915c0bc355665c609930563960a2dad285d74",
+      "image_name": "Scout 800.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_089",
+      "name": "Sleiter ST 816 Elephant",
+      "class": "heavy",
+      "image_sha256": "aa06654520cc575de1ddb515e61165608812a320622bdb9a22bea1524bb573c5",
+      "image_name": "Sleiter ST 816 Elephant.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_090",
+      "name": "Sleiter ST 833 Chimera",
+      "class": "heavy",
+      "image_sha256": "120ad8ecfcab23114380bcba81086e0e13e98df814e2d9a612d24e4cdc461c0b",
+      "image_name": "Sleiter ST 833 Chimera.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_091",
+      "name": "Step 310E",
+      "class": "offroad",
+      "image_sha256": "ca88052b4ccd41b122c7faa88822d885a80d4608bdea525cca0623ee327f4f45",
+      "image_name": "Step 310E.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_092",
+      "name": "Step 33-64 Crocodile",
+      "class": "offroad",
+      "image_sha256": "f90f095ed2e61408df8bcef88f0bd025289849f2e159fedb7b19c1d0a9907855",
+      "image_name": "Step 33-64 Crocodile.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_093",
+      "name": "Step 39331 Pike",
+      "class": "offroad",
+      "image_sha256": "62283b13579a78f248c1651eb19ad4e7eae2d5756b9ba1aab37d19b2619382ba",
+      "image_name": "Step 39331 Pike.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_094",
+      "name": "Tatra 805",
+      "class": "scout",
+      "image_sha256": "b2e9a1edd22d72d06b21d392a63c43a6a53611857534b48d5a4d80e819c2bcbe",
+      "image_name": "Tatra 805.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_095",
+      "name": "Tatra FORCE T815-7",
+      "class": "heavy",
+      "image_sha256": "594866fabbbd6451198bd8829ef486e02c556f197f5edf2cab238be86137c352",
+      "image_name": "Tatra FORCE T815-7.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_096",
+      "name": "Tatra PHOENIX",
+      "class": "offroad",
+      "image_sha256": "e24ff9a8cf51f37a5cffb66baab2035428e265e40b223e87672c4433543429bf",
+      "image_name": "Tatra PHOENIX.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_097",
+      "name": "Tatra T813",
+      "class": "heavy",
+      "image_sha256": "bc48b912b8f848fc471a8b30e4ccae62c9778f399f4eea77e6f72525a502d056",
+      "image_name": "Tatra T813.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_098",
+      "name": "Tayga 6436",
+      "class": "offroad",
+      "image_sha256": "dd154b44b34e58a9af588a9973bbb3306b3a1f3deb07ccecced7171591b5d68e",
+      "image_name": "Tayga 6436.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_099",
+      "name": "Tayga 6455B",
+      "class": "offroad",
+      "image_sha256": "886078a225e1cafc39c423e37f204152097503003c718f120169fd35a321cf53",
+      "image_name": "Tayga 6455B.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_100",
+      "name": "TUZ 108 Warthog",
+      "class": "offroad",
+      "image_sha256": "9575ce23ef1a12420fe09d333fd7fbc1fde077fa0d226a231a01b5f9af984ac9",
+      "image_name": "TUZ 108 Warthog.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_101",
+      "name": "TUZ 16 Actaeon",
+      "class": "offroad",
+      "image_sha256": "0c8f4116c0a50b3c86dc246a57738199628b38ed84a0767c8e5f5d6d383afa65",
+      "image_name": "TUZ 16 Actaeon.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_102",
+      "name": "TUZ 166",
+      "class": "scout",
+      "image_sha256": "a4ea07f95d149e2960d2f4bc05b891c692200739bf88d7a7c4a18b66ea2db481",
+      "image_name": "TUZ 166.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_103",
+      "name": "TUZ 420 Tatarin",
+      "class": "scout",
+      "image_sha256": "4d15369704e268d98e860ab692bc053cf5a6a8be34088aa6414d313a55505195",
+      "image_name": "TUZ 420 Tatarin.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_104",
+      "name": "Voron AE-4380",
+      "class": "offroad",
+      "image_sha256": "2b0ffa5cf66f8cc82d7f0aa86692f3beae103f445e0485fcc6fa2a0693e46544",
+      "image_name": "Voron AE-4380.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_105",
+      "name": "Voron D-53233",
+      "class": "offroad",
+      "image_sha256": "cb5db4681640d625329d2f16a4622b8e83820f2481aa4a749c5b3d718adbad3b",
+      "image_name": "Voron D-53233.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_106",
+      "name": "Voron G-5352",
+      "class": "heavy_duty",
+      "image_sha256": "b35878bafdeb44df82b7143c2f9f52c99a4466950c67d09d915473930b0a0e3e",
+      "image_name": "Voron G-5352.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_107",
+      "name": "Voron Grad",
+      "class": "offroad",
+      "image_sha256": "9fe7d8c328288d449eb3c86949824ec898ad8dcdd49117f01cd9de0b4f31fbb9",
+      "image_name": "Voron Grad.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_108",
+      "name": "Western Star 47X NF 1424",
+      "class": "heavy",
+      "image_sha256": "270529cc5af3466dff2019c8f7ecab9f7c2645378866f37c71f76b4422e70e3d",
+      "image_name": "Western Star 47X NF 1424.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_109",
+      "name": "Western Star 47X NF 1430",
+      "class": "heavy",
+      "image_sha256": "de1e81f7642f0a213c2f0d1822eda14ce3455792c0fdd3c04302a45c47a8c26b",
+      "image_name": "Western Star 47X NF 1430.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_110",
+      "name": "Western Star 49X",
+      "class": "heavy",
+      "image_sha256": "61072631d39364055cfb618fd161ce2f2bea606cd7cc4b16cd64b4fa3b8e4693",
+      "image_name": "Western Star 49X.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_111",
+      "name": "Western Star 57X",
+      "class": "highway",
+      "image_sha256": "4ab6c05e3cd8861ae9a9a9c64d72dd5ca2623dccd0625d663a6fd1b7fa8cc267",
+      "image_name": "Western Star 57X.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_112",
+      "name": "Western Star 6900 TwinSteer",
+      "class": "heavy",
+      "image_sha256": "8daceba2e48f341c66f050d1d340da0591a0127aa179f2d03fbb69b9b6d0d95d",
+      "image_name": "Western Star 6900 TwinSteer.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_113",
+      "name": "Western Star 6900XD",
+      "class": "heavy",
+      "image_sha256": "dcd6b652f8b469484dc63cd309f276a4199cc6c2274edee5b9491ac3423c88f5",
+      "image_name": "Western Star 6900XD.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_114",
+      "name": "White Western Star 4964",
+      "class": "heavy_duty",
+      "image_sha256": "34d12a1657353db20fc3315a2a657f59a578376cc079f17ded042722ba3cf4b6",
+      "image_name": "White Western Star 4964.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_115",
+      "name": "Wortek 250T",
+      "class": "heavy",
+      "image_sha256": "5eb57e5b7e9c7a33e99fd555c77c6d2a3ff044c4ebc7502fa1a97e7b54b5a962",
+      "image_name": "Wortek 250T.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_116",
+      "name": "YAR 87",
+      "class": "scout",
+      "image_sha256": "95b7d32a1bb6d8727c583551baa90169730ccc45c82f3a8b71c43ed9a8a5a078",
+      "image_name": "YAR 87.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_117",
+      "name": "ZiKZ 5368",
+      "class": "offroad",
+      "image_sha256": "6cd68761f88e43091e6d8a2f74ad17a08d5dead10087e09af3654628d91ee676",
+      "image_name": "ZiKZ 5368.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_118",
+      "name": "ZiKZ 566A",
+      "class": "offroad",
+      "image_sha256": "66c9f86e1ccdd9504511135a97a261e3898a5a41c2e4243c46c8fdf6267d1496",
+      "image_name": "ZiKZ 566A.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_119",
+      "name": "ZiKZ 605R",
+      "class": "heavy",
+      "image_sha256": "ce7106cbcc3c69d5957d3f5853a1e4bea07dee6a4acdd9a2f936b792036b5717",
+      "image_name": "ZiKZ 605R.png",
+      "source": "user vehicle card",
+      "game_id": null
+    },
+    {
+      "key": "card_120",
+      "name": "ZiKZ 612H",
+      "class": "heavy",
+      "image_sha256": "1f83a0d99a18d7a2f23633b941b36ce30fc5c5a7fcced2379f9f494da3bfbc08",
+      "image_name": "ZiKZ 612H.png",
+      "source": "user vehicle card",
+      "game_id": null
+    }
+  ]
+}

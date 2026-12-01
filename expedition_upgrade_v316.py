@@ -338,6 +338,16 @@ def _draw_extra(self,page):
         self.txt(x+117,263,title,12,_FG,True,anchor='center')
         self.hit(x,244,x+235,281,lambda n=name:_select_garage_tab(self,n),('btn','garage_'+name))
     self.txt(1265,263,display_profile(self.app),11,_MUTED,anchor='e',limit=325)
+    # v0.32.3: native 120-card tab, preserving both original garage tabs.
+    from vehicle_catalog_v320 import draw_garage_cards
+    selected=tab=='cards'
+    self.round(722,244,920,281,6,'#5C4618' if selected else '#183744',
+               _GOLD if selected else _BORDER,2 if selected else 1)
+    self.txt(821,263,'КАТАЛОГ 120' if ru else '120 VEHICLES',12,_FG,True,anchor='center')
+    self.hit(722,244,920,281,lambda:_select_garage_tab(self,'cards'),('btn','garage_cards'))
+    if selected:
+        draw_garage_cards(self,ROOT,USER_DIR,_garage_scrollbar)
+        return
     if tab=='mine':
         source=None;snapshot={}
         if self.app.active_profile_key!='local':
