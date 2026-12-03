@@ -3,14 +3,14 @@
 SnowRunner's Canvas rebuilds the complete screen on every ``scroll`` call.
 Windows can deliver many mouse-wheel messages in a single motion, which used
  to queue many expensive redraws. We accumulate only wheel-generated deltas
-for a short display frame and redraw once. Direct clicks, scrollbar dragging,
+until the next event-loop turn and redraw once, without an artificial wait. Direct clicks, scrollbar dragging,
 Ctrl+wheel zoom, classic UI and other app callbacks stay synchronous.
 """
 from __future__ import annotations
 
 from tkinter import TclError
 
-_FRAME_MS = 12
+_FRAME_MS = 0
 _MAX_ACCUMULATED_STEPS = 240
 _MISSING = object()
 
@@ -67,12 +67,15 @@ def install_scroll_performance(cls):
         if not wheel_calls:
             return result
 
+        settle=getattr(self,'_settle_scroll_motion',None)
+        if settle is not None:settle()
+        context=(self.page,getattr(self,'_approved_extra',None))
         state = getattr(self, '_wheel_perf_v313_state', None)
         if state is None:
-            state = {'page': self.page, 'list': 0, 'load': 0, 'pending': False}
+            state = {'page': context, 'list': 0, 'load': 0, 'pending': False}
             self._wheel_perf_v313_state = state
-        if state['page'] != self.page:
-            state.update(page=self.page, list=0, load=0)
+        if state['page'] != context:
+            state.update(page=context, list=0, load=0)
         for kind, amount in wheel_calls:
             state[kind] = max(-_MAX_ACCUMULATED_STEPS,
                               min(_MAX_ACCUMULATED_STEPS, state[kind] + amount))
@@ -84,15 +87,19 @@ def install_scroll_performance(cls):
                 amounts = (state['list'], state['load'])
                 page = state['page']
                 state['list'] = state['load'] = 0
-                if page != self.page:
+                if page != (self.page,getattr(self,'_approved_extra',None)):
                     return
                 try:
                     if hasattr(self, 'canvas') and not self.canvas.winfo_exists():
                         return
-                    if amounts[0]:
-                        self.scroll(amounts[0])
-                    if amounts[1]:
-                        self.scroll_load(amounts[1])
+                    self._wheel_rendering=True
+                    try:
+                        if amounts[0]:
+                            self.scroll(amounts[0])
+                        if amounts[1]:
+                            self.scroll_load(amounts[1])
+                    finally:
+                        self._wheel_rendering=False
                 except (TclError, AttributeError):
                     # A closing window can invalidate a scheduled callback.
                     return

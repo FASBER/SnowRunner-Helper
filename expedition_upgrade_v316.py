@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import math
+import time
 import sys
 from tkinter import filedialog, messagebox
 from PIL import Image, ImageTk
@@ -229,13 +230,20 @@ def _draw_toolbar(self):
     from player_identity_v316 import display_profile,edit_profile_name
     import approved_reference_v311 as ref
     ru=self.lang=='ru'
-    values=ref._stats(self)
+    now=time.monotonic()
+    key=getattr(self.app,'active_profile_key','local')
+    snapshot=getattr(self,'_wheel_toolbar_snapshot',None)
+    if getattr(self,'_wheel_rendering',False) and snapshot and snapshot[0]==key and now-snapshot[1]<1.0:
+        values=snapshot[2]
+    else:
+        values=ref._stats(self)
+        self._wheel_toolbar_snapshot=(key,now,values)
     # One shared baseline and equal divider lengths. Bounded labels avoid clipping.
     self.round(205,119,276,157,5,'#193A47','#50707A')
     self.txt(240,130,'Папка' if ru else 'Save',10,_FG,True,anchor='center')
     self.txt(240,145,'сохран.' if ru else 'folder',9,_MUTED,anchor='center')
     self.hit(205,119,276,157,self.app.open_save_folder,('btn','open_save_folder'))
-    self.txt(285,137,display_profile(self.app),12,_FG,True,limit=182)
+    self.txt(285,137,values['profile'],12,_FG,True,limit=182)
     self.hit(280,117,468,158,lambda:edit_profile_name(self.app),('btn','profile_alias'))
     for x in (475,646,878):self.line(x,119,x,159,'#365563')
     self.txt(499,137,'★',23,_GOLD,True,anchor='center')

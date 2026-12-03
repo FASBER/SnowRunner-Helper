@@ -5,6 +5,7 @@ weathered edges); cargo/recipes/sorting/details are real, data-driven widgets.
 """
 from __future__ import annotations
 import random
+from collections import OrderedDict
 import math
 import time
 import os
@@ -468,17 +469,47 @@ class GameScreen:
             max_px=self.s(limit)
             font_size=max(7,int(size*self.scale*self.app.config.get('text_size',100)/100))
             family=self.app.font_manager.family(text,self.lang)
-            f=tkfont.Font(family=family,size=font_size,weight='bold' if bold else 'normal')
-            # Prefer fitting the complete cargo name to silently truncating it.
-            while f.measure(text)>max_px and font_size>max(8,int(10*self.scale)):
-                font_size-=1
-                f.configure(size=font_size)
-            if f.measure(text)>max_px:
-                while len(text)>1 and f.measure(text+'…')>max_px:text=text[:-1]
-                text+='…'
+            text,font_size=self._fit_text(text,family,font_size,bold,max_px)
             return self.canvas.create_text(*self.p(x,y),text=text,fill=self.ui_color(color,'text'),
                          font=(family,font_size,'bold' if bold else 'normal'),anchor=anchor)
         return self.canvas.create_text(*self.p(x,y),text=text,fill=self.ui_color(color,'text'),font=self.font(size,bold,text),anchor=anchor)
+    def _cached_canvas_font(self,family,size,weight):
+        fonts=getattr(self,'_measure_fonts',None)
+        if fonts is None:fonts=self._measure_fonts=OrderedDict()
+        spec=(family,size,weight)
+        if spec not in fonts:
+            fonts[spec]=tkfont.Font(root=self.root,family=family,size=size,weight=weight)
+            if len(fonts)>128:fonts.popitem(last=False)
+        else:fonts.move_to_end(spec)
+        return fonts[spec]
+
+    def _fit_text(self,text,family,size,bold,max_px):
+        """Keep font measurements across redraws; never change the fitting rules."""
+        minimum=max(8,int(10*self.scale))
+        scaling=float(self.root.tk.call('tk','scaling'))
+        cache=getattr(self,'_text_fit_cache',None)
+        if cache is None:cache=self._text_fit_cache=OrderedDict()
+        fonts=getattr(self,'_measure_fonts',None)
+        if fonts is None:fonts=self._measure_fonts=OrderedDict()
+        if getattr(self,'_measure_scaling',None)!=scaling:
+            cache.clear();fonts.clear();self._measure_scaling=scaling
+        weight='bold' if bold else 'normal'
+        key=(text,family,size,weight,max_px,minimum)
+        if key in cache:
+            cache.move_to_end(key);return cache[key]
+        def measure(value,point):
+            return self._cached_canvas_font(family,point,weight).measure(value)
+        fitted=text;point=size
+        width=measure(fitted,point)
+        while width>max_px and point>minimum:
+            point-=1;width=measure(fitted,point)
+        if width>max_px:
+            while len(fitted)>1 and measure(fitted+'…',point)>max_px:fitted=fitted[:-1]
+            fitted+='…'
+        result=(fitted,point);cache[key]=result
+        if len(cache)>4096:cache.popitem(last=False)
+        return result
+
     def rect(self,x1,y1,x2,y2,fill,outline='',width=1):
         return self.canvas.create_rectangle(*self.p(x1,y1),*self.p(x2,y2),fill=self.ui_color(fill),
                                              outline=self.ui_color(outline),width=max(1,self.s(width)))
@@ -578,8 +609,17 @@ class GameScreen:
     def animations_on(self):
         return bool(self.app.config.get('animations',True) and self.appearance.get('animations',True))
 
+    def _settle_scroll_motion(self):
+        self._wheel_active_until=time.monotonic()+.15
+        if self.motion_job is not None:
+            try:self.root.after_cancel(self.motion_job)
+            except tk.TclError:pass
+            self.motion_job=None
+        self.hover_strength=1.0 if self.hover else 0.0
+        self.selection_y=None;self.selection_target_y=None;self.detail_started=0
+
     def queue_motion(self):
-        if not self.animations_on() or self.motion_job is not None:return
+        if not self.animations_on() or self.motion_job is not None or time.monotonic()<getattr(self,'_wheel_active_until',0):return
         self.motion_job=self.root.after(16,self.motion_frame)
 
     def motion_frame(self):
@@ -608,8 +648,8 @@ class GameScreen:
     def onleave(self):
         if self.hover is not None:
             self.hover=None
-            if self.animations_on():self.queue_motion()
-            else:self.redraw()
+            if self.animations_on() and time.monotonic()>=getattr(self,'_wheel_active_until',0):self.queue_motion()
+            else:self.hover_strength=0.;self.redraw()
     def onmove(self,e):
         pos=self.local(e.x,e.y)
         hovered=None
@@ -620,9 +660,10 @@ class GameScreen:
                     hovered=tag;break
         if hovered!=self.hover:
             self.hover=hovered
-            if self.animations_on():
+            if self.animations_on() and time.monotonic()>=getattr(self,'_wheel_active_until',0):
                 self.hover_strength=0.0
                 self.queue_motion()
+            else:self.hover_strength=1.0 if hovered else 0.0
             self.redraw()
         self.canvas.configure(cursor='hand2' if hovered else 'arrow')
     def local(self,x,y):
@@ -645,7 +686,7 @@ class GameScreen:
     def onwheel(self,e):
         # Windows wheel is 120 per notch; X11 uses buttons 4/5.
         delta = (1 if getattr(e,'num',None)==4 else -1 if getattr(e,'num',None)==5 else
-                 1 if getattr(e,'delta',0)>0 else -1 if getattr(e,'delta',0)<0 else 0)
+                 (max(1,abs(e.delta)//120)*(1 if e.delta>0 else -1)) if getattr(e,'delta',0) else 0)
         if not delta:return
         if getattr(e,'state',0)&0x0004:  # Ctrl + mouse wheel = interface zoom
             self.zoom_by(5*delta)
@@ -655,6 +696,19 @@ class GameScreen:
             y=self.root.winfo_pointery()-self.canvas.winfo_rooty()
         except tk.TclError:return
         pos=self.local(x,y)
+        if getattr(self,'reference_ui',False) and getattr(self,'_approved_extra',None)=='garage':
+            gallery=getattr(self,'_sr326_gallery',None)
+            if getattr(self,'_v316_garage_tab','mine')=='cards':
+                if gallery is not None and gallery.winfo_ismapped():
+                    c=gallery.canvas
+                    px=x+self.canvas.winfo_rootx()-c.winfo_rootx()
+                    py=y+self.canvas.winfo_rooty()-c.winfo_rooty()
+                    if 0<=px<c.winfo_width() and 0<=py<c.winfo_height():return gallery._wheel(e)
+                return None
+            if pos and 222<pos[0]<1271 and 292<pos[1]<700:
+                self.scroll(-2*delta);return 'break'
+            return None
+        if getattr(self,'reference_ui',False) and getattr(self,'_approved_extra',None)=='home':return None
         if self.page=='calculator' and pos:
             if 265<pos[0]<756 and 229<pos[1]<700:
                 self.scroll(-2*delta);return 'break'
@@ -689,15 +743,19 @@ class GameScreen:
 
     def scroll(self,d):
         if self.page=='manual':
-            total=len(self.manual_items());self.manual_offset=max(0,min(max(0,total-self.row_count()),self.manual_offset+d))
-            self.selection_y=None;self.redraw();return
+            total=len(self.manual_items());new=max(0,min(max(0,total-self.row_count()),self.manual_offset+d))
+            if new==self.manual_offset:return
+            self.manual_offset=new;self.selection_y=None;self.redraw();return
         if self.page=='calculator':
-            total=len(self.calculator_items());self.calc_offset=max(0,min(max(0,total-5),self.calc_offset+d))
-            self.redraw();return
+            total=len(self.calculator_items());new=max(0,min(max(0,total-5),self.calc_offset+d))
+            if new==self.calc_offset:return
+            self.calc_offset=new;self.redraw();return
         if self.page=='cargo':total=len(self.visible_cargo())
         elif self.page=='recipes':total=len(self.visible_recipes())
         else:return
-        self.offset=max(0,min(max(0,total-self.row_count()),self.offset+d))
+        new=max(0,min(max(0,total-self.row_count()),self.offset+d))
+        if new==self.offset:return
+        self.offset=new
         # The selection outline must jump with the scrolling content.
         self.selection_y=None
         self.redraw()
@@ -1560,7 +1618,9 @@ class GameScreen:
         except tk.TclError:pass
 
     def scroll_load(self,delta):
-        self.load_offset=max(0,min(max(0,len(self.app.load)-4),self.load_offset+delta))
+        new=max(0,min(max(0,len(self.app.load)-4),self.load_offset+delta))
+        if new==self.load_offset:return
+        self.load_offset=new
         self.redraw()
 
     def choose_calculator(self,cid):self.calculator_cargo=cid;self.redraw()
