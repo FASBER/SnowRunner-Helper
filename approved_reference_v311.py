@@ -155,7 +155,7 @@ def _draw_toolbar(self):
     self.line(641,118,641,159,'#365563')
     self.txt(661,125,'▣',21,YELLOW,True)
     self.txt(691,119,'Баланс' if ru else 'Balance',10,MUTED)
-    self.txt(691,144,(_number(stats['money'])+' ₵') if stats['money'] is not None else 'Нет данных',17,FG,True,limit=194)
+    self.txt(691,144,(_number(stats['money'])+' $') if stats['money'] is not None else 'Нет данных',17,FG,True,limit=194)
     self.line(875,118,875,159,'#365563')
     self.txt(889,126,'Выполнено заданий:' if ru else 'Completed tasks:',11,MUTED)
     self.txt(1039,127,_number(stats['objectives']),15,FG,True,limit=110)
@@ -487,7 +487,7 @@ def _draw_extra(self,page):
     self.txt(1250,268,('НЕ ПОДКЛЮЧЁН' if local else 'ПОДКЛЮЧЁН') if ru else
              ('NOT CONNECTED' if local else 'CONNECTED'),11,'#E9BA56' if local else '#90D8BA',True,anchor='e')
     if page=='home':
-        values=(('money','БАЛАНС','BALANCE','₵'),('exp','ОПЫТ','EXPERIENCE','★'),
+        values=(('money','БАЛАНС','BALANCE','$'),('exp','ОПЫТ','EXPERIENCE','★'),
                 ('objectives','ВЫПОЛНЕНО ЗАДАНИЙ','COMPLETED TASKS','✓'),
                 ('trucks','МАШИН В ХРАНИЛИЩЕ','STORED TRUCKS','▣'))
         for i,(key,r,en,symbol) in enumerate(values):

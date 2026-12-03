@@ -1172,7 +1172,7 @@ class Application:
         if ru:
             return '\n'.join([
                 'Сводка сохранения (только чтение):',
-                'Деньги: ' + displayed(stats.get('money')),
+                'Деньги: ' + (displayed(stats.get('money'))+' $' if stats.get('money') is not None else '?'),
                 'Опыт: ' + displayed(stats.get('experience')),
                 'Заданий завершено (finishedObjs): ' + displayed(objectives.get('completed')),
                 'Записей активных заданий: ' + displayed(objectives.get('known_entries')),
@@ -1185,7 +1185,7 @@ class Application:
             ])
         return '\n'.join([
             'Read-only game save snapshot:',
-            'Money: ' + displayed(stats.get('money')),
+            'Money: ' + (displayed(stats.get('money'))+' $' if stats.get('money') is not None else '?'),
             'Experience: ' + displayed(stats.get('experience')),
             'Completed objectives (finishedObjs): ' + displayed(objectives.get('completed')),
             'Active objective records: ' + displayed(objectives.get('known_entries')),

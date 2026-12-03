@@ -163,6 +163,8 @@ class CatalogWindow:
         btn(self.tr('Импорт карточек ZIP','Import card ZIP'),self.choose_cards).pack(side='left');btn(self.tr('Обновить из initial.pak','Refresh from initial.pak'),self.choose_pak).pack(side='left',padx=8)
         from logistics_tools_v325 import open_tools
         btn(self.tr('Логистика','Logistics'),lambda:open_tools(self)).pack(side='left',padx=4)
+        from vehicle_specs_v330 import open_specs
+        btn(self.tr('Улучшения','Upgrades'),lambda:open_specs(self) if self.current_card() else None).pack(side='left',padx=4)
         self.status=tk.Label(foot,bg=bg,fg=muted,text=self.tr('120 карточек из исходных скриншотов','120 source screenshot cards'));self.status.pack(side='right')
         self.search.trace_add('write',lambda *_:self.refresh());self.cat.trace_add('write',lambda *_:self.refresh());self.sort.trace_add('write',lambda *_:self.refresh());self.tree.bind('<<TreeviewSelect>>',self.selected)
         self.refresh()
@@ -210,7 +212,7 @@ class CatalogWindow:
             price=('$'+format(row['price'],',').replace(',',' ')) if row['price'] is not None else unknown
             fuel=str(row['fuel_l'])+self.tr(' л',' L') if row['fuel_l'] is not None else unknown
             age={'stale':self.tr('Кэш устарел — обнови PAK','Stale cache — refresh PAK'),'reference':self.tr('Снимок XML 25.11.2026 (не текущая игра)','XML snapshot 25 Nov 2026 (not live)'),'local':self.tr('Источник: локальный XML','Source: local XML')}[source]
-            lines=[self.tr('ID: ','ID: ')+row['id'],self.tr('Цена: ','Price: ')+price+'  |  '+self.tr('Бак: ','Tank: ')+fuel,self.tr('Класс XML: ','XML class: ')+row['truck_type'],self.tr('Дифференциал (XML): ','Diff lock (XML): ')+(row.get('diff_lock') or unknown),self.tr('Полная масса: нет данных','Total mass: unknown'),age]
+            lines=[self.tr('ID: ','ID: ')+row['id'],self.tr('Цена: ','Price: ')+price+'  |  '+self.tr('Бак: ','Tank: ')+fuel,self.tr('Класс XML: ','XML class: ')+LABELS[self.lang][r['class']],self.tr('Дифференциал (XML): ','Diff lock (XML): ')+({'Always':self.tr('Постоянная','Always'),'Installed':self.tr('Установлена','Installed'),'Uninstalled':self.tr('Не установлена','Uninstalled'),'None':self.tr('Нет','None')}.get(row.get('diff_lock'),unknown)),self.tr('Полная масса: нет данных','Total mass: unknown'),age]
         else:
             lines=[self.tr('Игровой ID не подтверждён','Game ID not confirmed'),self.tr('Цена / бак / масса: нет данных','Price / tank / mass: unknown'),self.tr('Обнови PAK и нажми «Связать ID».','Refresh PAK, then Link ID.')]
         self.metadata.configure(text='\n'.join(lines))
@@ -329,7 +331,20 @@ class CatalogWindow:
                 except (OSError,ValueError) as e:messagebox.showerror('SnowRunner Helper',str(e),parent=dlg);return
                 self.links=details.load_links(self.user_dir);self.selected();dlg.destroy();win.destroy()
             self.tk.Button(dlg,text=self.tr('Сохранить выбранные','Save selected'),command=accept).pack(pady=10)
-        self.tk.Button(win,text=self.tr('Проверить совпадения всех карточек','Review all card matches'),command=bulk_review).pack(pady=(0,8))
+        def diagnostics():
+            dlg=self.tk.Toplevel(win);dlg.title(self.tr('Проверка полноты каталога','Catalog coverage'));dlg.geometry('850x500')
+            body=self.tk.Text(dlg,wrap='word');body.pack(fill='both',expand=True)
+            proposals=details.propose_links(self.records,rows,self.links)
+            matched={c['key'] for c,r in proposals}|{c['key'] for c in self.records if details.linked_record(self.game_details,self.links,c['key'])}
+            body.insert('end',self.tr('Локальные совпадения: ','Local matches: ')+str(len(matched))+'/'+str(len(self.records))+'\n\n')
+            for c in self.records:
+                if c['key'] not in matched:body.insert('end',c['name']+' — '+self.tr('нет подтверждённой связи','unconfirmed link')+'\n')
+            body.insert('end','\n'+self.tr('Ford: диагностика XML','Ford XML diagnostics')+'\n')
+            for x in self.game_details.get('ford_candidates',[]):body.insert('end',x['path']+' — '+x['status']+': '+x['reason']+'\n')
+            body.configure(state='disabled')
+        bottom=self.tk.Frame(win,bg=self.bg);bottom.pack(pady=(0,8))
+        self.tk.Button(bottom,text=self.tr('Проверить совпадения всех карточек','Review all card matches'),command=bulk_review).pack(side='left')
+        self.tk.Button(bottom,text=self.tr('Диагностика каталога / Ford','Catalog / Ford diagnostics'),command=diagnostics).pack(side='left',padx=8)
         var.trace_add('write',update);update();entry.focus_set()
         if not self.links.get(card['key']):
             candidates=[r for _,r in details.propose_links([card],rows,self.links)]

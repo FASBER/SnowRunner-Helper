@@ -226,7 +226,7 @@ def _paint_preview(editor):
     pen.line((637,118,637,159),fill=border,width=1)
     label(655,121,'▣',23,accent)
     label(690,115,'Баланс' if is_ru else 'Balance',11,muted)
-    label(690,137,fmt(stats.get('money')),15,fg,True)
+    label(690,137,(fmt(stats.get('money'))+' $') if stats.get('money') is not None else fmt(None),15,fg,True)
     pen.line((875,118,875,159),fill=border,width=1)
     label(890,127,'Выполнено заданий:' if is_ru else 'Completed tasks:',11,muted)
     label(1055,127,fmt(stats.get('objectives')),13,fg,True)

@@ -252,7 +252,7 @@ def _draw_toolbar(self):
     self.txt(677,137,'▣',20,_GOLD,True,anchor='center')
     self.txt(702,124,'Баланс' if ru else 'Balance',10,_MUTED)
     money=ref._number(values['money'])
-    self.txt(702,147,(money+' ₵') if values['money'] is not None else '—',17,_FG,True,limit=171)
+    self.txt(702,147,(money+' $') if values['money'] is not None else '—',17,_FG,True,limit=171)
     self.txt(895,137,'Выполнено:' if ru else 'Completed:',11,_MUTED)
     self.txt(1002,137,ref._number(values['objectives']),16,_FG,True,limit=99)
     self.round(1109,117,1283,154,6,'#193A47','#50707A')

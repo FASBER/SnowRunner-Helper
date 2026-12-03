@@ -65,7 +65,8 @@ def explicit_record(raw,identifier,path):
     if len(name)>240:name=''
     # A Truck without explicit name/type may be a parent/template; do not treat as a confirmed model.
     if not name or typ not in TYPES:return None
-    return {'id':identifier,'path':path,'ui_name':name,'truck_type':typ,
+    from vehicle_specs_v330 import read_truck_fields
+    return {**read_truck_fields(truck,td),'id':identifier,'path':path,'ui_name':name,'truck_type':typ,
             'fuel_l':uint(td.get('FuelCapacity')),'price':uint(gd.get('Price')) if gd is not None else None,
             'diff_lock':td.get('DiffLockType') if td.get('DiffLockType') in ('Always','Installed','Uninstalled','None') else None}
 
@@ -117,7 +118,10 @@ def scan_trucks(path):
     duplicates=Counter(r['id'].casefold() for r in records)
     conflicts=[r['id'] for r in records if duplicates[r['id'].casefold()]>1]
     records=[r for r in records if duplicates[r['id'].casefold()]==1]
-    return {'schema':1,'archive':before,'records':sorted(records,key=lambda r:r['id'].casefold()),'skipped':skipped,'bad':bad,'conflicts':sorted(set(conflicts)),'candidates':seen,'errors':errors,'ford_candidates':ford_candidates}
+    from vehicle_specs_v330 import enrich_archive
+    components=enrich_archive(path,records)
+    if signature(path)!=before:raise ValueError('Game archive changed while reading components')
+    return {**({'components':components} if components else {}),'schema':1,'archive':before,'records':sorted(records,key=lambda r:r['id'].casefold()),'skipped':skipped,'bad':bad,'conflicts':sorted(set(conflicts)),'candidates':seen,'errors':errors,'ford_candidates':ford_candidates}
 
 
 def cache_path(user_dir):return Path(user_dir)/'vehicle_catalog_v320'/'game_details_v321.json'

@@ -40,11 +40,13 @@ def open_tools(view):
     result=tk.Text(body,width=62,wrap='word',state='disabled');result.pack(side='left',fill='both',expand=True,padx=(12,0))
     def compare():
         def fmt(v):return str(v) if v is not None else tr('нет данных','unknown')
+        def money(v):return format(v,',').replace(',',' ')+' $' if v is not None else fmt(None)
+        def lock(v):return {'Always':tr('Постоянная','Always'),'Installed':tr('Установлена','Installed'),'Uninstalled':tr('Не установлена','Uninstalled'),'None':tr('Нет','None')}.get(v,fmt(None))
         try:
             from vehicle_catalog_v320 import LABELS
             rows=comparison([cards[i] for i in lb.curselection()],view.asset_root,view.game_details,view.links)
             sources={'local':tr('локальный XML','local XML'),'stale':tr('устаревший кэш','stale cache'),'reference':tr('отчёт 25.11.2026','report 25 Nov 2026'),'unknown':tr('нет данных','unknown')}
-            text='\n\n'.join(f"{r['name']}\n{tr('Класс','Class')}: {LABELS[view.lang][r['class']]}\n{tr('Цена','Price')}: {fmt(r['price'])} | {tr('Бак, л','Tank, L')}: {fmt(r['fuel_l'])}\n{tr('Блокировка','Diff lock')}: {fmt(r['diff_lock'])}\n{tr('Источник','Source')}: {sources[r['source']]}" for r in rows)
+            text='\n\n'.join(f"{r['name']}\n{tr('Класс','Class')}: {LABELS[view.lang][r['class']]}\n{tr('Цена','Price')}: {money(r['price'])} | {tr('Бак, л','Tank, L')}: {fmt(r['fuel_l'])}\n{tr('Блокировка','Diff lock')}: {lock(r['diff_lock'])}\n{tr('Источник','Source')}: {sources[r['source']]}" for r in rows)
         except ValueError:text=tr('Выбери от двух до четырёх разных машин.','Select two to four different vehicles.')
         result.configure(state='normal');result.delete('1.0','end');result.insert('1.0',text);result.configure(state='disabled')
     ttk.Button(comp,text=tr('Сравнить','Compare'),command=compare).pack(anchor='w')

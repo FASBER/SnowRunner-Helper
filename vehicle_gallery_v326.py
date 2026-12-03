@@ -155,7 +155,7 @@ def open_vehicle_detail(parent,root,user_dir,lang,record):
             self.game_details=load_details(user_dir);self.links=load_links(user_dir)
             self.bg=BG;self.panel=PANEL;self.fg=FG;self.gold=GOLD;self.muted=MUTED
             w=self.window=tk.Toplevel(parent);w.title('SnowRunner Helper • '+record['name']);w.geometry('800x590');w.minsize(650,570);w.configure(bg=BG)
-            tk.Label(w,text=record['name'],bg=BG,fg=GOLD,font=('Segoe UI',22,'bold')).pack(anchor='w',padx=18,pady=(15,2))
+            self.heading=tk.Label(w,text=record['name'],bg=BG,fg=GOLD,font=('Segoe UI',22,'bold'));self.heading.pack(anchor='w',padx=18,pady=(15,2))
             tk.Label(w,text=LABELS[self.lang][record['class']],bg=BG,fg=MUTED,font=('Segoe UI',12)).pack(anchor='w',padx=18,pady=(0,10))
             main=tk.Frame(w,bg=BG);main.pack(fill='both',expand=True,padx=18)
             self.picture=tk.Label(main,bg=BG,fg=MUTED,wraplength=176);self.picture.pack(side='left',anchor='n',padx=(0,18))
@@ -183,6 +183,8 @@ def open_vehicle_detail(parent,root,user_dir,lang,record):
             foot=tk.Frame(w,bg=BG);foot.pack(fill='x',padx=18,pady=12)
             from logistics_tools_v325 import open_tools
             tk.Button(foot,text=self.tr('Обновить из initial.pak','Refresh from initial.pak'),command=self.choose_pak,bg=GOLD,fg=BG,relief='flat').pack(side='left',ipady=4)
+            from vehicle_specs_v330 import open_specs
+            tk.Button(foot,text=self.tr('Улучшения','Upgrades'),command=lambda:open_specs(self),bg=PANEL,fg=FG,relief='flat').pack(side='left',padx=4,ipady=4)
             tk.Button(foot,text=self.tr('Логистика','Logistics'),command=lambda:open_tools(self),bg=PANEL,fg=FG,relief='flat').pack(side='left',padx=8,ipady=4)
             tk.Button(foot,text=self.tr('Закрыть','Close'),command=w.destroy,bg=PANEL,fg=FG,relief='flat').pack(side='right',ipady=4)
             self.status=tk.Label(w,bg=BG,fg=MUTED,anchor='w');self.status.pack(fill='x',padx=18,pady=(0,8))
@@ -190,6 +192,9 @@ def open_vehicle_detail(parent,root,user_dir,lang,record):
         def current_card(self):return self.record
         def update_metadata(self,r):
             row,source=lookup_details(self.asset_root,r,self.game_details,self.links);row=row or {}
+            from vehicle_specs_v330 import localized
+            self.heading.configure(text=localized(row,self.lang,r['name']))
+            self.window.title('SnowRunner Helper • '+localized(row,self.lang,r['name']))
             unknown=self.tr('Нет данных','Unknown');price=row.get('price');fuel=row.get('fuel_l');diff=row.get('diff_lock')
             locks={'Always':self.tr('Постоянная','Always'),'Installed':self.tr('Установлена (XML)','Installed (XML)'),'Uninstalled':self.tr('Не установлена (XML)','Uninstalled (XML)'),'None':self.tr('Нет (XML)','None (XML)')}
             values={'class':LABELS[self.lang][r['class']], 'price':format(price,',').replace(',',' ')+' $' if price is not None else unknown,
