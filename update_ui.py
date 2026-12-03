@@ -30,6 +30,7 @@ class UpdaterUI:
         self._release = None
         self._downloaded_file = None
         self._poll_running = False
+        self._poll_job = None
         self._cancel_download = None
 
     @property
@@ -113,7 +114,7 @@ class UpdaterUI:
         self.dialog=None
 
     def _start_worker(self, job, on_success, on_error=None):
-        if self.busy:return False
+        if self.closed or self.busy:return False
         self.busy=True
         self._on_success=on_success
         self._on_error=on_error
@@ -123,10 +124,11 @@ class UpdaterUI:
         threading.Thread(target=background,daemon=True,name='SnowRunner-OTA').start()
         if not self._poll_running:
             self._poll_running=True
-            self.app.root.after(100,self._poll)
+            self._poll_job = self.app.root.after(100,self._poll)
         return True
 
     def _poll(self):
+        self._poll_job = None
         if self.closed:return
         while True:
             try: kind,value=self.events.get_nowait()
@@ -143,9 +145,21 @@ class UpdaterUI:
                     else:
                         messagebox.showerror('SnowRunner OTA',str(value),parent=self.app.root)
                 except tk.TclError:return
-        if self.busy:
-            self.app.root.after(100,self._poll)
+        if self.busy and not self.closed:
+            self._poll_job = self.app.root.after(100,self._poll)
         else:self._poll_running=False
+
+    def shutdown(self):
+        self.closed = True
+        if self._cancel_download is not None:
+            self._cancel_download.set()
+        if self._poll_job is not None:
+            try:
+                self.app.root.after_cancel(self._poll_job)
+            except tk.TclError:
+                pass
+            self._poll_job = None
+        self._poll_running = False
 
     def check(self,manual=True):
         if not self.configured():
@@ -237,5 +251,4 @@ class UpdaterUI:
         except (OSError,ValueError,RuntimeError) as exc:
             messagebox.showerror('SnowRunner OTA',str(exc),parent=self.dialog)
             return
-        self.closed=True
-        self.app.root.destroy()
+        self.app.shutdown()

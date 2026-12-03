@@ -1,6 +1,6 @@
-# SnowRunner Helper — текущие исходники v0.32.6
+# SnowRunner Helper — текущие исходники v0.32.7
 
-Кандидат 0.32.4 — исправление панели задач и каталог 120 моделей: см. `README_v0324_RU.txt`.
+Кандидат 0.32.7 — исправления жизненного цикла приложения, Alt+Tab и панели задач: см. `README_v0327_RU.txt`.
 
 **Автосборка GitHub Actions:** инструкция — [`GITHUB_ACTIONS_SETUP_RU.md`](GITHUB_ACTIONS_SETUP_RU.md). Репозиторий публикации: `FASBER/SnowRunner-Helper`.
 

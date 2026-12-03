@@ -1,5 +1,6 @@
 """SnowRunner Helper v18 — profile drafts and progress tools."""
 import json
+import logging
 import tkinter as tk
 from tkinter import messagebox, ttk, filedialog
 import uuid
@@ -150,6 +151,9 @@ TR = {
 class Application:
     def __init__(self, root):
         self.root = root
+        self._closing = False
+        self._auto_update_job = None
+        self._profile_cycle_job = None
         self.config = load_json(SETTINGS_FILE, {'theme': 'game', 'lang': 'ru', 'sort': 'name_asc'})
         if not isinstance(self.config, dict):
             self.config = {}
@@ -211,8 +215,8 @@ class Application:
         self.overlay = CraftOverlay(self)
         self.root.protocol('WM_DELETE_WINDOW', self.close_app)
         self.updater = UpdaterUI(self)
-        self.root.after(3500, self.updater.start_auto)
-        self.root.after(12000, self._background_profile_cycle)
+        self._auto_update_job = self.root.after(3500, self._start_auto_update)
+        self._profile_cycle_job = self.root.after(12000, self._background_profile_cycle)
 
     def t(self, key):
         return TR[self.config['lang']].get(key, key)
@@ -406,6 +410,8 @@ class Application:
             self.game = GameScreen(self)
             return
         self.game = None
+        from windows_taskbar import configure_main_window
+        configure_main_window(self.root, borderless=False)
         self.root.unbind('<MouseWheel>')
         self.root.unbind('<Button-4>')
         self.root.unbind('<Button-5>')
@@ -1011,6 +1017,8 @@ class Application:
             self._last_profile_sync_issue = str(exc)
 
     def close_app(self):
+        if self._closing:
+            return
         try:
             self._save_profile_draft(force=True)
         except (OSError, ValueError) as exc:
@@ -1018,7 +1026,41 @@ class Application:
                     ('Не удалось сохранить черновик: ' + str(exc) + '\nЗакрыть без сохранения?' if self.config['lang']=='ru'
                      else 'Unable to save the draft: ' + str(exc) + '\nExit without saving?'), parent=self.root):
                 return
-        self.root.destroy()
+        self.shutdown()
+
+    def _start_auto_update(self):
+        self._auto_update_job = None
+        if not self._closing:
+            self.updater.start_auto()
+
+    def shutdown(self):
+        """One exit path for the close button, Alt+F4 and OTA handoff."""
+        if self._closing:
+            return
+        self._closing = True
+        for attr in ('_auto_update_job', '_profile_cycle_job'):
+            job = getattr(self, attr, None)
+            if job is not None:
+                try:
+                    self.root.after_cancel(job)
+                except tk.TclError:
+                    pass
+                setattr(self, attr, None)
+        for component in (getattr(self, 'updater', None),
+                          getattr(self, 'overlay', None),
+                          getattr(self.root, '_sr_taskbar', None)):
+            if component is not None:
+                try:
+                    component.shutdown()
+                except Exception:
+                    logging.getLogger(__name__).exception('Component shutdown failed')
+        try:
+            self.root.quit()
+        finally:
+            try:
+                self.root.destroy()
+            except tk.TclError:
+                pass
 
     def _switch_profile(self, key, source=None):
         """Never switch based on timestamps; explicit user confirmation required."""
@@ -1212,6 +1254,9 @@ class Application:
 
     def _background_profile_cycle(self):
         """Tk scheduled disk checks; never assumes another slot is currently in use."""
+        self._profile_cycle_job = None
+        if self._closing:
+            return
         try:
             self.save_profile_draft()
             if self.active_profile_key != 'local':
@@ -1228,8 +1273,8 @@ class Application:
             self._last_profile_sync_issue = str(exc)
         finally:
             try:
-                if self.root.winfo_exists():
-                    self.root.after(12000, self._background_profile_cycle)
+                if not self._closing and self.root.winfo_exists():
+                    self._profile_cycle_job = self.root.after(12000, self._background_profile_cycle)
             except tk.TclError:
                 pass
 

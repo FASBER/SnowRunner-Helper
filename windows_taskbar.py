@@ -11,6 +11,10 @@ import logging
 
 WS_EX_APPWINDOW = 0x00040000
 WS_EX_TOOLWINDOW = 0x00000080
+WS_EX_NOACTIVATE = 0x08000000
+WS_CAPTION = 0x00C00000
+WS_THICKFRAME = 0x00040000
+GWL_STYLE = -16
 GWL_EXSTYLE = -20
 GA_ROOT = 2
 SW_HIDE = 0
@@ -20,7 +24,12 @@ LOG = logging.getLogger(__name__)
 
 
 def taskbar_style(style):
-    return (style | WS_EX_APPWINDOW) & ~WS_EX_TOOLWINDOW
+    return (style | WS_EX_APPWINDOW) & ~(WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE)
+
+
+def frame_style(style, borderless=True):
+    mask = WS_CAPTION | WS_THICKFRAME
+    return style & ~mask if borderless else style | mask
 
 
 class Win32Taskbar:
@@ -56,7 +65,7 @@ class Win32Taskbar:
             raise self.c.WinError(err)
         return result
 
-    def ensure(self, child_hwnd):
+    def ensure(self, child_hwnd, borderless=True):
         hwnd = self.ancestor(child_hwnd, GA_ROOT)
         if not hwnd:
             raise OSError('Main native HWND is not ready')
@@ -64,19 +73,25 @@ class Win32Taskbar:
             return False
         before = self._checked_long(self.get, hwnd, GWL_EXSTYLE)
         after = taskbar_style(before)
-        if before == after:
+        old_frame = self._checked_long(self.get, hwnd, GWL_STYLE)
+        new_frame = frame_style(old_frame, borderless)
+        if before == after and old_frame == new_frame:
             return False
         # Shell docs require hide -> change extended style -> show to refresh
         # a visible taskbar button. Show without stealing keyboard focus.
         visible = bool(self.api.IsWindowVisible(hwnd))
-        if visible:
+        refresh_shell = visible and before != after
+        if refresh_shell:
             self.api.ShowWindow(hwnd, SW_HIDE)
         try:
-            self._checked_long(self.set, hwnd, GWL_EXSTYLE, after)
+            if before != after:
+                self._checked_long(self.set, hwnd, GWL_EXSTYLE, after)
+            if old_frame != new_frame:
+                self._checked_long(self.set, hwnd, GWL_STYLE, new_frame)
             if not self.api.SetWindowPos(hwnd, None, 0, 0, 0, 0, SWP_FRAME_FLAGS):
                 raise self.c.WinError(self.c.get_last_error())
         finally:
-            if visible:
+            if refresh_shell:
                 self.api.ShowWindow(hwnd, SW_SHOWNA)
         return True
 
@@ -87,16 +102,19 @@ class MainWindowTaskbar:
         self.backend = backend
         self.job = None
         self.minimizing = False
-        self.waiting_restore = False
         self.repairing = False
-        # Additive binding, never remove the application's other Map handlers.
+        self.closed = False
+        self.borderless = True
         root.bind('<Map>', self.on_map, add='+')
 
-    def configure(self):
-        if self.waiting_restore or self.minimizing:
+    def configure(self, borderless=True):
+        self.borderless = borderless
+        if self.closed or self.minimizing or self.root.state() == 'iconic':
             return
-        if not self.root.overrideredirect():
-            self.root.overrideredirect(True)
+        # Keep a normal WM-managed top-level. Override-redirect makes Tk use
+        # a tool/popup wrapper which can disappear from Alt+Tab and taskbar.
+        if self.root.overrideredirect():
+            self.root.overrideredirect(False)
         self.schedule()
 
     def on_map(self, event):
@@ -104,61 +122,63 @@ class MainWindowTaskbar:
             self.schedule()
 
     def schedule(self):
-        if self.job is None:
+        if not self.closed and self.job is None:
             self.job = self.root.after_idle(self.repair)
 
     def repair(self):
         self.job = None
-        if self.minimizing or self.repairing:
+        if self.closed or self.minimizing or self.repairing:
             return
         try:
-            if self.root.state() != 'normal' or not self.root.winfo_ismapped():
+            if self.root.state() not in ('normal', 'zoomed') or not self.root.winfo_ismapped():
                 return
             self.repairing = True
-            if self.waiting_restore:
-                self.root.overrideredirect(True)
-                self.waiting_restore = False
-            if self.root.overrideredirect():
-                self.backend.ensure(self.root.winfo_id())
+            self.backend.ensure(self.root.winfo_id(), self.borderless)
         except (OSError, tk.TclError, AttributeError) as exc:
+            # Native titlebar remains a usable fallback if styling fails.
             LOG.warning('Taskbar repair deferred: %s', exc)
         finally:
             self.repairing = False
 
     def minimize(self):
-        if self.minimizing or self.root.state() == 'iconic':
+        if self.closed or self.minimizing or self.root.state() == 'iconic':
             return
         self.minimizing = True
         try:
-            if self.job is not None:
-                self.root.after_cancel(self.job)
-                self.job = None
-            # Tk cannot iconify an override-redirect window on Windows.
-            self.root.overrideredirect(False)
+            self.cancel_pending()
             self.root.iconify()
-            self.waiting_restore = True
-        except tk.TclError:
-            self.waiting_restore = False
-            self.root.overrideredirect(True)
-            self.schedule()
-            raise
         finally:
             self.minimizing = False
 
+    def cancel_pending(self):
+        if self.job is not None:
+            try:
+                self.root.after_cancel(self.job)
+            except tk.TclError:
+                pass
+            self.job = None
 
-def configure_main_window(root):
+    def shutdown(self):
+        self.closed = True
+        self.cancel_pending()
+
+
+def configure_main_window(root, borderless=True):
     if os.name != 'nt':
         return
     controller = getattr(root, '_sr_taskbar', None)
     if controller is None:
         controller = MainWindowTaskbar(root, Win32Taskbar())
         root._sr_taskbar = controller
-    controller.configure()
+    controller.configure(borderless)
 
 
 def minimize_main_window(root):
     if os.name != 'nt':
         root.iconify()
         return
-    configure_main_window(root)
-    root._sr_taskbar.minimize()
+    controller = getattr(root, '_sr_taskbar', None)
+    if controller is None:
+        configure_main_window(root)
+        controller = root._sr_taskbar
+    controller.minimize()

@@ -77,6 +77,7 @@ class WindowsHotkey:
         self.events = events
         self._thread_id = None
         self._ready = threading.Event()
+        self._stop = threading.Event()
         self._thread = None
         self.registered = False
         self.failure = None
@@ -84,28 +85,34 @@ class WindowsHotkey:
     def start(self):
         if os.name != 'nt': return
         self._ready.clear()
+        self._stop.clear()
         self._thread = threading.Thread(target=self._run, daemon=True, name='SnowRunnerOverlayHotkey')
         self._thread.start()
         if not self._ready.wait(timeout=3):
+            self.close()
             raise RuntimeError('Не удалось запустить обработчик горячей клавиши')
         if not self.registered:
+            self.close()
             raise RuntimeError(self.failure or 'Сочетание клавиш недоступно')
 
     def close(self):
         if os.name != 'nt': return
+        self._stop.set()
         tid = self._thread_id
         if tid:
             ctypes.windll.user32.PostThreadMessageW(tid, WM_QUIT, 0, 0)
-        self._thread_id = None
         if self._thread and self._thread.is_alive() and threading.current_thread()!=self._thread:
             self._thread.join(timeout=1)
 
     def _run(self):
         user32 = ctypes.windll.user32
         kernel32 = ctypes.windll.kernel32
-        self._thread_id = kernel32.GetCurrentThreadId()
         msg = wintypes.MSG()
         user32.PeekMessageW(ctypes.byref(msg), None, WM_USER, WM_USER, PM_NOREMOVE)
+        self._thread_id = kernel32.GetCurrentThreadId()
+        if self._stop.is_set():
+            self._ready.set()
+            return
         try: mods, key = parse_hotkey(self.shortcut)
         except ValueError as exc:
             self.failure=str(exc)
@@ -121,13 +128,15 @@ class WindowsHotkey:
         if not ok:return
         self.events.put(('ready', self.shortcut))
         try:
-            while True:
+            while not self._stop.is_set():
                 ret = user32.GetMessageW(ctypes.byref(msg), None, 0, 0)
                 if ret <= 0: break
                 if msg.message == WM_HOTKEY and msg.wParam == 0xCA65:
                     self.events.put(('toggle', None))
         finally:
             user32.UnregisterHotKey(None, 0xCA65)
+            self.registered = False
+            self._thread_id = None
 
 
 class CraftOverlay:
@@ -144,6 +153,7 @@ class CraftOverlay:
         self.listener = None
         self.error = ''
         self._poll_id = None
+        self._closed = False
         try:self.set_hotkey(self.shortcut, persist=False)
         except RuntimeError as exc:
             # A conflicting global shortcut must not prevent the whole app
@@ -157,6 +167,7 @@ class CraftOverlay:
             self.shutdown()
 
     def shutdown(self):
+        self._closed = True
         if self._poll_id is not None:
             try: self.root.after_cancel(self._poll_id)
             except tk.TclError: pass
@@ -166,6 +177,9 @@ class CraftOverlay:
             self.listener = None
 
     def _poll(self):
+        self._poll_id = None
+        if self._closed:
+            return
         try:
             while True:
                 msg, value = self.events.get_nowait()
@@ -174,7 +188,7 @@ class CraftOverlay:
                 elif msg == 'ready': self.error = ''
         except queue.Empty: pass
         try:
-            if self.root.winfo_exists(): self._poll_id = self.root.after(90, self._poll)
+            if not self._closed and self.root.winfo_exists(): self._poll_id = self.root.after(90, self._poll)
         except tk.TclError: return
 
     def set_hotkey(self, shortcut, persist=True):
