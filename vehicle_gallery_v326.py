@@ -133,22 +133,9 @@ class VehicleGallery(tk.Frame):
         num=getattr(event,'num',None);delta=getattr(event,'delta',0)
         step=-1 if num==4 else 1 if num==5 else -delta/120 if delta else 0
         if not step:return 'break'
-        extent=float(self.canvas.cget('scrollregion').split()[-1] or 0) if self.canvas.cget('scrollregion') else 0
-        top=self.canvas.canvasy(0);target=top if self._target is None else self._target
-        self._target=max(0,min(max(0,extent-self.canvas.winfo_height()),target+step*96))
-        if self._job is None:self._animate()
+        self._stop_scroll()
+        self.canvas.yview_scroll(int(round(step*96)) or (1 if step>0 else -1),'units')
         return 'break'
-
-    def _animate(self):
-        self._job=None
-        if self._target is None:return
-        top=self.canvas.canvasy(0);diff=self._target-top
-        if abs(diff)<2:
-            self.canvas.yview_scroll(round(diff),'units');self._target=None;return
-        amount=int(diff*0.35) or (1 if diff>0 else -1)
-        self.canvas.yview_scroll(amount,'units')
-        if self.canvas.canvasy(0)==top:self._target=None;return
-        self._job=self.after(15,self._animate)
 
     def destroy(self):
         self._stop_scroll();super().destroy()

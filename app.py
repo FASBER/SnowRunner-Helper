@@ -1,6 +1,7 @@
 """SnowRunner Helper v18 — profile drafts and progress tools."""
 import json
 import logging
+import os
 import tkinter as tk
 from tkinter import messagebox, ttk, filedialog
 import uuid
@@ -1102,6 +1103,36 @@ class Application:
                 return Path(slot['path'])
         # No fallback to a different slot if selected file was moved/deleted.
         return None
+
+    def open_save_folder(self):
+        """Open the selected save's folder; never silently open another profile."""
+        import subprocess
+        ru = self.config.get('lang') == 'ru'
+        try:
+            source = self._active_slot_path()
+            if source is not None:
+                folder = source.parent
+            elif self.active_profile_key != 'local':
+                self.game_connection_dialog()
+                return
+            else:
+                configured = self.config.get('game_save_dir')
+                if not configured:
+                    self.game_connection_dialog()
+                    return
+                folder = Path(configured)
+            if not folder.is_dir():
+                self.game_connection_dialog()
+                return
+            if os.name == 'nt':
+                os.startfile(str(folder))
+            elif sys.platform == 'darwin':
+                subprocess.Popen(['open', str(folder)])
+            else:
+                subprocess.Popen(['xdg-open', str(folder)])
+        except OSError as exc:
+            messagebox.showerror('SnowRunner', ('Не удалось открыть папку: ' if ru else
+                                'Cannot open folder: ') + str(exc), parent=self.root)
 
     def _sync_active_profile(self):
         """Read a stable game save and update ONLY the corresponding app snapshot."""

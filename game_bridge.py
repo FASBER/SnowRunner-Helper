@@ -99,8 +99,9 @@ def _save_folders(extra_roots=(), steam_roots=None, only_extra=False) -> list[Pa
         if path.is_dir():
             folders.extend((path, path / 'base' / 'storage'))
             storage = path / 'base' / 'storage'
-            if storage.is_dir():
-                folders.extend(p for p in storage.iterdir() if p.is_dir() and p.name.lower() != 'backupslots')
+            for parent in (storage, path):
+                if parent.is_dir() and (parent == storage or parent.name.casefold() == 'storage'):
+                    folders.extend(p for p in parent.iterdir() if p.is_dir() and p.name.casefold() != 'backupslots')
     return list(dict.fromkeys(p.resolve() for p in folders if p.is_dir()))
 
 
@@ -123,9 +124,9 @@ def discover_save_slots(extra_roots=(), steam_roots=None, only_extra=False) -> l
             except OSError:
                 continue
             slots.append({'path': str(file), 'profile_key': profile_key(file),
-                          'slot': slot, 'platform_hint': 'Steam' if file.suffix.lower() == '.cfg' else 'Epic/other',
+                          'slot': slot, 'slot_role': 'primary' if slot == 1 else 'additional', 'platform_hint': 'Steam' if file.suffix.lower() == '.cfg' else 'Epic/other',
                           'modified_ns': stat.st_mtime_ns, 'size': stat.st_size})
-    return sorted(slots, key=lambda item: (item['platform_hint'], item['path'].casefold()))
+    return sorted(slots, key=lambda item: (item['platform_hint'], str(Path(item['path']).parent).casefold(), item['slot'], item['path'].casefold()))
 
 
 def read_save_json(path: Path) -> dict:

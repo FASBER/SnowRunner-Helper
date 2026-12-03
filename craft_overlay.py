@@ -11,7 +11,7 @@ import os
 import queue
 import threading
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import messagebox, ttk
 from ctypes import wintypes
 
 from core import (BUILTIN_RECIPES, display_cargo, display_recipe_location,
@@ -192,23 +192,31 @@ class CraftOverlay:
         except tk.TclError: return
 
     def set_hotkey(self, shortcut, persist=True):
-        parse_hotkey(shortcut)
-        previous=self.shortcut
-        if self.listener:self.listener.close()
-        new_listener=WindowsHotkey(shortcut,self.events)
-        try:new_listener.start()
-        except RuntimeError:
-            # Reject collisions without leaving the former working key lost.
-            if previous != shortcut:
-                restored=WindowsHotkey(previous,self.events)
-                try:restored.start();self.listener=restored
-                except RuntimeError:self.listener=None
-            raise
-        self.shortcut=shortcut
-        self.listener=new_listener
+        requested = parse_hotkey(shortcut)
+        previous = self.listener
+        if previous is not None and parse_hotkey(self.shortcut) == requested:
+            return
+        new_events = queue.Queue()
+        new_listener = WindowsHotkey(shortcut, new_events)
+        new_listener.start()  # A collision leaves the old listener intact.
+        old_value = self.app.config.get('overlay_hotkey')
         if persist:
-            self.app.config['overlay_hotkey']=shortcut
-            save_json(SETTINGS_FILE,self.app.config)
+            self.app.config['overlay_hotkey'] = shortcut
+            try:
+                save_json(SETTINGS_FILE, self.app.config)
+            except Exception:
+                new_listener.close()
+                if old_value is None:
+                    self.app.config.pop('overlay_hotkey', None)
+                else:
+                    self.app.config['overlay_hotkey'] = old_value
+                raise
+        if previous is not None:
+            previous.close()
+        self.shortcut = shortcut
+        self.events = new_events
+        self.listener = new_listener
+        self.error = ''
 
     def is_visible(self):
         return self.window is not None and self.window.winfo_exists() and self.window.state() != 'withdrawn'
@@ -312,34 +320,53 @@ class CraftOverlay:
         self.details.configure(state='disabled')
 
     def shortcut_dialog(self):
-        dialog=tk.Toplevel(self.root)
-        dialog.title('Горячая клавиша мини-крафта')
-        dialog.geometry('480x210')
+        ru = self.app.config.get('lang', 'ru') == 'ru'
+        dialog = tk.Toplevel(self.root)
+        dialog.title('Горячая клавиша мини-окна' if ru else 'Overlay shortcut')
+        dialog.geometry('510x300')
+        dialog.minsize(480, 290)
         dialog.configure(bg='#171E22')
         dialog.transient(self.root)
         dialog.grab_set()
-        tk.Label(dialog,text='Нажми сочетание, например Ctrl+Shift+F9',bg='#171E22',fg='#E9EDF1',font=('Segoe UI',12)).pack(pady=(22,8))
-        text=tk.StringVar(value=self.shortcut)
-        field=tk.Entry(dialog,textvariable=text,justify='center',font=('Segoe UI',15),bg='#273137',fg='white',insertbackground='white')
-        field.pack(fill='x',padx=35,ipady=5)
-        def capture(e):
-            choice=event_hotkey(e)
-            if choice:
-                text.set(choice)
-                return 'break'
-            # Allow manually typing shortcuts such as Win+F10.
-            return None
+        bg, fg = '#171E22', '#E9EDF1'
+        tk.Label(dialog, text=('Выбери модификаторы и клавишу' if ru else 'Choose modifiers and a key'),
+                 bg=bg, fg=fg, font=('Segoe UI',12)).pack(pady=(15,5))
+        mods = {name: tk.BooleanVar(dialog) for name in ('Ctrl','Shift','Alt','Win')}
+        key = tk.StringVar(dialog)
+        preview = tk.StringVar(dialog)
+        def refresh(*_):
+            preview.set('+'.join([name for name, var in mods.items() if var.get()] + [key.get()]))
+        def select(combo):
+            tokens = [part.strip().upper().replace('CONTROL','CTRL') for part in combo.split('+') if part.strip()]
+            for name,var in mods.items(): var.set(name.upper() in tokens[:-1])
+            key.set(tokens[-1]); refresh()
+        row = tk.Frame(dialog, bg=bg); row.pack(pady=5)
+        for name,var in mods.items():
+            tk.Checkbutton(row,text=name,variable=var,command=refresh,bg=bg,fg=fg,
+                           activebackground=bg,activeforeground=fg,selectcolor='#273137').pack(side='left',padx=7)
+        keys = [f'F{i}' for i in range(1,13)] + list('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789')
+        choice = ttk.Combobox(dialog,textvariable=key,values=keys,state='readonly',width=10,justify='center')
+        choice.pack(pady=4);choice.bind('<<ComboboxSelected>>',refresh)
+        field = tk.Entry(dialog,textvariable=preview,justify='center',font=('Segoe UI',15),state='readonly',
+                         readonlybackground='#273137',fg='white',relief='flat')
+        field.pack(fill='x',padx=30,ipady=4)
+        def capture(event):
+            combo = event_hotkey(event)
+            if combo: select(combo)
+            return 'break'
         field.bind('<KeyPress>',capture)
-        tk.Label(dialog,text='В игре используй оконный или безрамочный режим.',bg='#171E22',fg='#B9C3C7').pack(pady=7)
+        tk.Label(dialog,text=('Или нажми сочетание в поле выше. Нужен хотя бы один модификатор.' if ru else
+                              'Or press a combination in the field above. Use at least one modifier.'),
+                 bg=bg,fg='#B9C3C7',wraplength=460).pack(pady=6)
+        select(self.shortcut)
+        row = tk.Frame(dialog,bg=bg);row.pack(pady=5)
         def save():
-            try:self.set_hotkey(text.get())
-            except (ValueError,RuntimeError) as exc:
-                messagebox.showerror('Shortcut',str(exc),parent=dialog)
-                return
-            save_json(SETTINGS_FILE,self.app.config)
+            try: self.set_hotkey(preview.get())
+            except (ValueError,RuntimeError,OSError) as exc:
+                messagebox.showerror('SnowRunner',str(exc),parent=dialog);return
             dialog.destroy()
             if self.app.game:self.app.game.redraw()
-            if self.error:
-                messagebox.showwarning('Hotkey', self.error, parent=self.root)
-        tk.Button(dialog,text='Сохранить / Save',command=save,bg='#FFC21B',fg='#11191D',relief='flat').pack(pady=4)
+        tk.Button(row,text='Сохранить' if ru else 'Save',command=save,bg='#FFC21B',fg='#11191D',relief='flat').pack(side='left',padx=6)
+        tk.Button(row,text='По умолчанию' if ru else 'Default',command=lambda:select(DEFAULT_HOTKEY)).pack(side='left',padx=6)
+        tk.Button(row,text='Отмена' if ru else 'Cancel',command=dialog.destroy).pack(side='left',padx=6)
         field.focus_set()

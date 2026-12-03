@@ -18,8 +18,9 @@ def label_for_slot(item, ru=True):
     hint = str(item.get('platform_hint') or 'SnowRunner')
     slot = item.get('slot', '?')
     name = Path(str(item.get('path', ''))).name
-    return (f'{hint} — слот {slot} — {name}' if ru else
-            f'{hint} — slot {slot} — {name}')
+    role = ('основной' if slot == 1 else 'дополнительный') if ru else ('primary' if slot == 1 else 'additional')
+    return (f'Сохранение {slot} ({role}) — {hint} — слот {slot} — {name}' if ru else
+            f'Save {slot} ({role}) — {hint} — slot {slot} — {name}')
 
 
 def game_connection_dialog(self):
@@ -223,6 +224,40 @@ def game_connection_dialog(self):
     self.btn(row_folders, 'Папка сохранений' if ru else 'Save folder', lambda: choose_folder(
         'game_save_dir', 'Папка сохранений' if ru else 'Save folder')).pack(side='left', padx=(0, 7))
     self.btn(row_folders, 'Считать прогресс' if ru else 'Read progress', sync_now).pack(side='left', padx=(0, 7))
+    def preview_selected():
+        chosen = get_chosen()
+        if not chosen or chosen[1] is None:
+            write_diagnostics('Выбери игровое сохранение.' if ru else 'Select a game save.')
+            return
+        from profile_sync import snapshot_save
+        from concurrent.futures import Future
+        from threading import Thread
+        key, info = chosen
+        result = Future()
+        def read():
+            try:
+                snap, _ = snapshot_save(Path(info['path']))
+                result.set_result(snap)
+            except Exception as exc:
+                result.set_exception(exc)
+        def poll():
+            if not win.winfo_exists() or get_chosen() is None or get_chosen()[0] != key:
+                return
+            if not result.done():
+                win.after(60, poll)
+                return
+            try:
+                snap = result.result()
+                body = self._snapshot_description(snap) if snap.get('recognized') else (
+                    'Формат сохранения не распознан.' if ru else 'Save format not recognized.')
+            except Exception as exc:
+                body = ('Не удалось прочитать: ' if ru else 'Cannot read: ') + str(exc)
+            write_diagnostics(label_for_slot(info, ru) + '\n' + str(info['path']) + '\n\n' + body)
+        write_diagnostics('Читаю выбранное сохранение…' if ru else 'Reading selected save…')
+        Thread(target=read, daemon=True, name='SavePreview').start()
+        win.after(60, poll)
+
+    self.btn(row_folders, 'Содержимое' if ru else 'Preview save', preview_selected).pack(side='left', padx=(0, 7))
     self.btn(row_folders, 'Детали прогресса' if ru else 'Progress details',
              self.view_saved_progress).pack(side='left')
 

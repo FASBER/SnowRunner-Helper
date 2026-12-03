@@ -136,7 +136,9 @@ class GameScreen:
         self.maximized = False
         self.calculator_cargo = 'metal_beams'
         self._build_background()
-        self.canvas.bind('<Configure>', lambda e: self.redraw())
+        self._canvas_size = None
+        self._canvas_resize_job = None
+        self.canvas.bind('<Configure>', self._canvas_configure)
         self._geometry_save_job=None
         self.root.bind('<Configure>',self._remember_geometry)
         self.canvas.bind('<Button-1>', self.onclick)
@@ -201,6 +203,19 @@ class GameScreen:
             BG=self.app.c('bg'); FG=self.app.c('fg')
             MUTED=self.app.c('muted');YELLOW=self.app.c('accent')
 
+    def _canvas_configure(self, event):
+        size = (event.width, event.height)
+        if size == self._canvas_size:
+            return
+        self._canvas_size = size
+        if self._canvas_resize_job is None:
+            self._canvas_resize_job = self.canvas.after_idle(self._redraw_resized_canvas)
+
+    def _redraw_resized_canvas(self):
+        self._canvas_resize_job = None
+        if self.canvas.winfo_exists():
+            self.redraw()
+
     def _remember_geometry(self,event):
         if event.widget != self.root or self._window_drag or self._window_resize:
             return
@@ -234,8 +249,10 @@ class GameScreen:
             self._scrollbar_drag=True;self._scrollbar_area='catalog'
             return
         # The empty strip of the mountain/header acts as a drag handle.
-        if 0<y<133 and 280<x<855 and not self.popup:
-            self._window_drag=(e.x_root,e.y_root,self.root.winfo_x(),self.root.winfo_y())
+        if 0<y<113 and 280<x<855 and not self.popup:
+            from windows_taskbar import main_window_position
+            left, top = main_window_position(self.root)
+            self._window_drag=(e.x_root,e.y_root,left,top)
         # Resize near the actual outside window edge; do not intercept controls.
         edge=11
         w=self.root.winfo_width();h=self.root.winfo_height()
@@ -246,7 +263,8 @@ class GameScreen:
     def _move_window(self,e):
         if self._window_drag:
             x,y,left,top=self._window_drag
-            self.root.geometry(f'+{left+e.x_root-x}+{top+e.y_root-y}')
+            from windows_taskbar import move_main_window
+            move_main_window(self.root, left+e.x_root-x, top+e.y_root-y)
         elif self._window_resize:
             x,y,w,h,right,bottom=self._window_resize
             nw=max(1040,w+(e.x_root-x)) if right else w
@@ -705,6 +723,9 @@ class GameScreen:
         self.hitboxes=[];self.refs=[]
         sz=(max(1,int(W*self.sx)),max(1,int(H*self.sy)))
         if sz not in self.bg_cache:
+            # Bound bitmap memory during interactive resizing.
+            while len(self.bg_cache) >= 3:
+                self.bg_cache.pop(next(iter(self.bg_cache)))
             self.bg_cache[sz]=ImageTk.PhotoImage(theme_background(self.base_image,self.app.config.get('theme','game')).resize(sz,Image.Resampling.LANCZOS),master=self.root)
         self.canvas.create_image(self.ox,self.oy,image=self.bg_cache[sz],anchor='nw')
         self.draw_nav()

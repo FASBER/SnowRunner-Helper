@@ -56,6 +56,23 @@ class Win32Taskbar:
         api.ShowWindow.restype = w.BOOL
         api.SetWindowPos.argtypes = [w.HWND, w.HWND, c.c_int, c.c_int, c.c_int, c.c_int, w.UINT]
         api.SetWindowPos.restype = w.BOOL
+        api.GetWindowRect.argtypes = [w.HWND, c.POINTER(w.RECT)]
+        api.GetWindowRect.restype = w.BOOL
+        self.rect_type = w.RECT
+
+    def position(self, child_hwnd):
+        hwnd = self.ancestor(child_hwnd, GA_ROOT)
+        rect = self.rect_type()
+        if not hwnd or not self.api.GetWindowRect(hwnd, self.c.byref(rect)):
+            raise OSError('Cannot read main window position')
+        return rect.left, rect.top
+
+    def move(self, child_hwnd, x, y):
+        hwnd = self.ancestor(child_hwnd, GA_ROOT)
+        # Do not resize, change z-order, activate or alter frame styles.
+        flags = 0x0001 | 0x0004 | 0x0010 | 0x0200
+        if not hwnd or not self.api.SetWindowPos(hwnd, None, int(x), int(y), 0, 0, flags):
+            raise OSError('Cannot move main window')
 
     def _checked_long(self, fn, *args):
         self.c.set_last_error(0)
@@ -182,3 +199,27 @@ def minimize_main_window(root):
         configure_main_window(root)
         controller = root._sr_taskbar
     controller.minimize()
+
+
+def main_window_position(root):
+    controller = getattr(root, '_sr_taskbar', None)
+    if controller is not None:
+        try:
+            return controller.backend.position(root.winfo_id())
+        except (OSError, tk.TclError):
+            pass
+    return root.winfo_x(), root.winfo_y()
+
+
+def move_main_window(root, x, y):
+    controller = getattr(root, '_sr_taskbar', None)
+    if controller is not None:
+        try:
+            controller.backend.move(root.winfo_id(), x, y)
+            return
+        except (OSError, tk.TclError):
+            pass
+    # Tk negative coordinates are distances from the right/bottom edges.
+    gx = f'+{x}' if x >= 0 else str(x - root.winfo_screenwidth() + root.winfo_width())
+    gy = f'+{y}' if y >= 0 else str(y - root.winfo_screenheight() + root.winfo_height())
+    root.geometry(gx + gy)

@@ -231,9 +231,12 @@ def _draw_toolbar(self):
     ru=self.lang=='ru'
     values=ref._stats(self)
     # One shared baseline and equal divider lengths. Bounded labels avoid clipping.
-    self.txt(210,137,'Игрок:' if ru else 'Player:',12,_MUTED)
-    self.txt(273,137,display_profile(self.app),12,_FG,True,limit=195)
-    self.hit(210,117,468,158,lambda:edit_profile_name(self.app),('btn','profile_alias'))
+    self.round(205,119,276,157,5,'#193A47','#50707A')
+    self.txt(240,130,'Папка' if ru else 'Save',10,_FG,True,anchor='center')
+    self.txt(240,145,'сохран.' if ru else 'folder',9,_MUTED,anchor='center')
+    self.hit(205,119,276,157,self.app.open_save_folder,('btn','open_save_folder'))
+    self.txt(285,137,display_profile(self.app),12,_FG,True,limit=182)
+    self.hit(280,117,468,158,lambda:edit_profile_name(self.app),('btn','profile_alias'))
     for x in (475,646,878):self.line(x,119,x,159,'#365563')
     self.txt(499,137,'★',23,_GOLD,True,anchor='center')
     self.txt(520,124,'Опыт' if ru else 'XP',10,_MUTED)
@@ -468,69 +471,26 @@ def _scroll(self,delta):
 
 
 def _smooth_scroll(self,amount):
-    if not getattr(self,'reference_ui',False) or not self.animations_on() or not self.app.config.get('smooth_wheel',True):
-        return self._v316_direct_scroll(amount)
-    amount=int(amount)
-    if not amount:return
-    state=getattr(self,'_v316_ease_state',None)
-    if state is None:
-        state={'page':(self.page,getattr(self,'_approved_extra',None)),'remaining':0,'pending':False}
-        self._v316_ease_state=state
-    page=(self.page,getattr(self,'_approved_extra',None))
-    if page!=state['page']:
-        state.update(page=page,remaining=0)
-    state['remaining']=max(-240,min(240,state['remaining']+amount))
-    if state['pending']:return
-    state['pending']=True
-    def tick():
-        try:
-            if not self.canvas.winfo_exists():
-                state['pending']=False;return
-            if (self.page,getattr(self,'_approved_extra',None))!=state['page']:
-                state['remaining']=0;state['pending']=False;return
-            remaining=state['remaining']
-            if not remaining:
-                state['pending']=False;return
-            # Two steps per frame if large wheel bursts, one near rest.
-            size=min(abs(remaining), 3 if abs(remaining)>8 else 2 if abs(remaining)>3 else 1)
-            step=(1 if remaining>0 else -1)*size
-            state['remaining']-=step
-            self._v316_direct_scroll(step)
-            if state['remaining']:
-                self.root.after(24,tick)
-            else:state['pending']=False
-        except (AttributeError,RuntimeError,TypeError):
-            state['pending']=False
-    try:self.root.after(12,tick)
-    except (AttributeError,RuntimeError):state['pending']=False
+    # The v313 handler already batches wheel bursts into one frame.
+    # No second queue: scrollbar, keyboard and wheel update the offset at once.
+    return self._v316_direct_scroll(int(amount))
 
 
 def _wheel_editor(self, event):
-    """Animated fractional scrolling in the appearance editor, including children."""
     try:
-        canvas=self.content_canvas
-        x,y=event.x_root,event.y_root
-        if not (canvas.winfo_rootx()<=x<canvas.winfo_rootx()+canvas.winfo_width() and
-                canvas.winfo_rooty()<=y<canvas.winfo_rooty()+canvas.winfo_height()):return None
-        direction=(1 if getattr(event,'num',None)==4 else -1 if getattr(event,'num',None)==5 else
-                   (1 if getattr(event,'delta',0)>0 else -1))
-        y0,y1=canvas.yview()
-        visible=max(.0001,y1-y0)
-        current=getattr(self,'_v316_scroll_target',y0)
-        target=max(0,min(1-visible,current-direction*visible*.18))
-        self._v316_scroll_target=target
-        if getattr(self,'_v316_scroll_job',None):return 'break'
-        def step():
-            now=canvas.yview()[0]
-            dst=self._v316_scroll_target
-            gap=dst-now
-            if abs(gap)<.0005:
-                canvas.yview_moveto(dst);self._v316_scroll_job=None;return
-            canvas.yview_moveto(now+gap*.33)
-            self._v316_scroll_job=self.after(16,step)
-        self._v316_scroll_job=self.after(16,step)
+        canvas = self.content_canvas
+        x, y = event.x_root, event.y_root
+        if not (canvas.winfo_rootx() <= x < canvas.winfo_rootx()+canvas.winfo_width() and
+                canvas.winfo_rooty() <= y < canvas.winfo_rooty()+canvas.winfo_height()):
+            return None
+        num, delta = getattr(event,'num',None), getattr(event,'delta',0)
+        if num not in (4,5) and not delta:
+            return None
+        step = -1 if num == 4 else 1 if num == 5 else -delta/120
+        canvas.yview_scroll(int(round(step*3)) or (1 if step>0 else -1), 'units')
         return 'break'
-    except (AttributeError,TypeError):return None
+    except (AttributeError, TypeError):
+        return None
 
 
 def install_expedition_upgrade(cls):
