@@ -387,15 +387,11 @@ def _draw_extra(self,page):
             self.button(233,430,623,475,'ПОДКЛЮЧИТЬ СОХРАНЕНИЕ' if ru else 'CONNECT SAVE',
                         self.app.game_connection_dialog,small=True)
         else:
-            offset=max(0,min(getattr(self,'_v316_garage_offset',0),max(0,len(fleet)-7)))
-            self._v316_garage_offset=offset
-            for i,truck in enumerate(fleet[offset:offset+7]):
-                _vehicle_row(self,truck['id'],truck['where'],i,ROOT,USER_DIR,'truck')
-            _garage_scrollbar(self,len(fleet),offset)
-            self.txt(231,684,'Показаны только подтверждённые записи сохранения.' if ru else
-                'Only verified save entries are shown.',10,_MUTED)
+            from garage_gallery_v331 import mount_source_gallery
+            mount_source_gallery(self,ROOT,USER_DIR,'mine',fleet)
     else:
-        catalog=read_cached_catalog(USER_DIR)
+        from garage_gallery_v331 import mount_source_gallery, local_gallery_entries
+        catalog=local_gallery_entries(USER_DIR,read_cached_catalog(USER_DIR))
         self.txt(230,311,('Моделей в локальном каталоге: ' if ru else 'Local catalog entries: ')+str(len(catalog)),13,_MUTED)
         if not catalog:
             self.txt(233,373,'Для полного каталога выбери initial.pak установленной игры.' if ru else
@@ -405,13 +401,10 @@ def _draw_extra(self,page):
             self.button(232,447,665,495,'ИМПОРТИРОВАТЬ ИЗ ИГРЫ' if ru else 'IMPORT FROM GAME',
                         lambda:_import_vehicle_catalog(self),small=True)
         else:
-            offset=max(0,min(getattr(self,'_v316_garage_offset',0),max(0,len(catalog)-7)))
-            self._v316_garage_offset=offset
-            for i,vehicle in enumerate(catalog[offset:offset+7]):
-                kind=vehicle['category']
-                sub={'truck':'Грузовик','trailer':'Прицеп','semitrailer':'Полуприцеп','addon':'Модуль'}.get(kind,kind)
-                _vehicle_row(self,vehicle['id'],sub,i,ROOT,USER_DIR,kind)
-            _garage_scrollbar(self,len(catalog),offset)
+            mount_source_gallery(self,ROOT,USER_DIR,'catalog',catalog)
+        from trailer_catalog_v332 import open_trailers
+        self.button(230,659,560,696,'ПРИЦЕПЫ И ПОЛУПРИЦЕПЫ' if ru else 'TRAILERS',
+                    lambda:open_trailers(self.root,USER_DIR,self.lang),small=True)
         self.button(914,659,1258,696,'ОБНОВИТЬ КАТАЛОГ' if ru else 'REFRESH CATALOG',
                     lambda:_import_vehicle_catalog(self),small=True)
 
